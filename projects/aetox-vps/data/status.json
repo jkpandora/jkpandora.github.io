@@ -1,121 +1,121 @@
 {
- "updated_at": "2026-11-29T05:00:49+07:00",
+ "updated_at": "2026-11-29T05:30:44+07:00",
  "containers": {
   "running": 20,
   "total": 20
  },
  "restore_test": "PASS",
  "disk_pct": 13,
- "backup_age_h": 2,
+ "backup_age_h": 3,
  "issues": [],
  "departments": [
   {
    "no": 1,
    "name": "receptionist",
-   "status": "NEED_ACTION",
-   "note": "ไม่มี log การคัดกรอง/ส่งต่อในรอบนี้"
+   "status": "PASS",
+   "note": "cron 05:00 ทำงานตรงเวลา (`daily_audit_0500.log` START 05:00:01), คัดกรองงาน read-only ถูกต้อง"
   },
   {
    "no": 2,
    "name": "assistant",
-   "status": "NEED_ACTION",
-   "note": "`daily_audit_0500.sh` cron `0 * * * *` ทำงาน 05:00:02 วันนี้ (รันอยู่ระหว่างตรวจ), รอบ 27 พ.ย. มี `TG_SENT=\"ok\":true`"
+   "status": "PASS",
+   "note": "Daily briefing ส่งอัตโนมัติ (28 พ.ย. `TG_SENT=\"ok\":true`); รอบนี้กำลังส่ง"
   },
   {
    "no": 3,
    "name": "head-manager",
    "status": "NEED_ACTION",
-   "note": "ไม่มีบันทึกเวลาเปิด–ปิดเคส"
+   "note": "ไม่มี CM/MTTR log หรือตารางปิดเคสให้ตรวจ (KPI ≤5 นาที วัดไม่ได้)"
   },
   {
    "no": 4,
    "name": "executive",
    "status": "NEED_ACTION",
-   "note": "ยังไม่มีหน้าต่างวัดเสถียรภาพหลังอนุมัติแผน"
+   "note": "รออนุมัติ 4 ข้อเร่งด่วนด้านบน (สิทธิ์ GitHub, ย้าย cron backup, ซ่อม surreal, แก้ FK)"
   },
   {
    "no": 5,
    "name": "hr-manager",
    "status": "NEED_ACTION",
-   "note": "ไม่มี baseline error ซ้ำ/คะแนน KPI รายแผนก"
+   "note": "ยังไม่มีคะแนน KPI รายแผนก/เกณฑ์ <75% ในรอบนี้"
   },
   {
    "no": 6,
    "name": "internal-audit",
-   "status": "PASS",
-   "note": "รายงานนี้มีหลักฐานคำสั่ง/ไฟล์/เวลา, เทียบรอบก่อนได้, ไม่มี [hidden] ถูกอ่านหรือบันทึก"
+   "status": "FAIL",
+   "note": "ตรวจครบ แต่ GitHub backup ไม่ครบ (4 คอมมิตค้าง) → KPI \"ตรวจครบ 100%\" ไม่ผ่าน"
   },
   {
    "no": 7,
    "name": "server-infra",
    "status": "NEED_ACTION",
-   "note": "RAM 31%, disk 14%, 19 containers Up, failed units 0; แต่ load 11.49 บน 6 vCPU เกิน KPI"
+   "note": "CPU/RAM/disk ผ่าน (busy 31.5%, RAM 28%, disk 14%) แต่ load 8.6–10.3 บน 6 vCPU เกินเกณฑ์ (thread ของ wine MT5)"
   },
   {
    "no": 8,
    "name": "sys-admin",
-   "status": "PASS",
-   "note": "n8n healthz 200, open-notebook 8502 = 200, filebrowser 8081 = 200, karakeep 3005 = 307, ops-api /health 200"
+   "status": "NEED_ACTION",
+   "note": "20 containers + 6 endpoint ตอบปกติ; แต่ n8n มี FK error รายชั่วโมง + `Task request timed out` + `Marked executions as cr"
   },
   {
    "no": 9,
    "name": "maintenance",
-   "status": "NEED_ACTION",
-   "note": "Aetox portable update 27 พ.ย. 23:32, weekly maintenance รอบ 25 พ.ย.; ไม่มีบันทึก MTTR/CM และ mt5-4/5 ไม่อยู่ใน PM scope"
+   "status": "PASS",
+   "note": "weekly reboot 02:00 ทำงาน, ไม่มี CM ต้องกู้ระบบ, MT5 ทุกตัวขึ้นเองหลัง boot"
   },
   {
    "no": 10,
    "name": "dba-admin",
    "status": "NEED_ACTION",
-   "note": "`execution_entity` 10,779 แถว ไม่มี prune, DB 896M + WAL 9.8M, FK error 48 บรรทัด/24h, ไม่มีหลักฐาน vacuum"
+   "note": "DB 896M, WAL 9.8M, integrity ok แต่ pruning ล้มด้วย FK ทุกชั่วโมง → execution log โตต่อเนื่อง"
   },
   {
    "no": 11,
    "name": "backup-dr",
    "status": "FAIL",
-   "note": "SQLite/tgz ผ่าน; SurrealDB เนื้อหาไม่เปลี่ยน 10 วัน + ไม่มี restore test ในรอบเดือน"
+   "note": "SQLite วันนี้หาย + Surreal md5 ซ้ำ 12 วัน + restore test 15 วัน"
   },
   {
    "no": 12,
    "name": "security-ops",
-   "status": "NEED_ACTION",
-   "note": "UFW deny + fail2ban 2 jail + `.env` 600 + Docker exposure ปิดครบ ผ่าน; แต่ [hidden] `n8n-backup` ใช้ไม่ได้ (403) และ doc"
+   "status": "PASS",
+   "note": "UFW/DOCKER-USER ครบ, พอร์ตไม่หลุดอินเทอร์เน็ต, ไม่มี [hidden] ถูกพิมพ์/บันทึกในรายงานนี้"
   },
   {
    "no": 13,
    "name": "cleaner-cat",
-   "status": "PASS",
-   "note": "พื้นที่ว่าง 86% (≥30%) ผ่าน; ค้าง `/data/n8n` `after_*_failed.sqlite` 862M×2 + `database.sqlite.backup_20261120` 896M แล"
+   "status": "NEED_ACTION",
+   "note": "พื้นที่ว่าง 86% ผ่านเกณฑ์ ≥30%; แต่ `/data/n8n` 20G มีขยะ ~7G + image เก่า"
   },
   {
    "no": 14,
    "name": "operations",
    "status": "NEED_ACTION",
-   "note": "execution 24h success 6,652 / error 10 = 99.85% (≥99.5%); แต่ webhook หลุด 15 ครั้ง + runner 19 ครั้ง"
+   "note": "workflow รันต่อเนื่อง; แต่ `ai_daily.py`/`publish_linebot.py` ตั้ง `10,40` ชนกัน → `remote rejected ... cannot lock ref`"
   },
   {
    "no": 15,
    "name": "watchdog",
    "status": "NEED_ACTION",
-   "note": "cron ทุก 1 นาที heartbeat ถึง 05:01 `issues=0`; แต่ `/var/lib/mt5_ea_watchdog.json` ล่าสุด 01:15 (ค้าง 3h45m), ไม่ครอบ m"
+   "note": "heartbeat ทุก 1 นาที `issues=0`, ครอบ **ทุก container รวม mt5-2..5** + 5 พอร์ต (แก้ข้อค้างรอบก่อนแล้ว); แต่ไม่ตรวจ backu"
   },
   {
    "no": 16,
    "name": "quant-ops",
    "status": "PASS",
-   "note": "mt5-2/mt5-3 EA `status=OK` ทุก 5 นาที, ไม่พบ error 1003, ไม่มีออเดอร์ค้างผิดปกติ"
+   "note": "mt5-2/3/4/5 `status=OK`, scheduled_0500 RELOAD rc=0 ทั้ง 4 ตัว (XM 108780439, HFM 235237880 XAUUSD H1)"
   },
   {
    "no": 17,
    "name": "deepresearch",
    "status": "NEED_ACTION",
-   "note": "ไม่มี log วิเคราะห์ root cause ของ FK error / runner expiry ในรอบนี้"
+   "note": "ยังไม่มีเอกสาร root cause FK/insights pruning ให้ sys-admin"
   },
   {
    "no": 18,
    "name": "doc-control",
    "status": "FAIL",
-   "note": "เว็บ Pages sync + 200 ผ่าน; แต่ `n8n-backup` ค้าง 3 คอมมิต + push 403 → KPI \"ขึ้น GitHub ครบ 100%\" ไม่ผ่าน"
+   "note": "Pages sync ผ่าน; แต่ `n8n-backup` 403 ค้าง 4 คอมมิต + repo harness เองค้าง 4 ไฟล์แก้ (`audit_kpi.md`, `mission.txt`, `st"
   },
   {
    "no": 19,
@@ -127,16 +127,16 @@
    "no": 20,
    "name": "qa-100",
    "status": "NEED_ACTION",
-   "note": "ยังมี FAIL 2 + NEED_ACTION 14 → ไม่ให้ sign-off 100%"
+   "note": "มี FAIL 3 + NEED_ACTION 12 → ไม่ให้ sign-off 100%"
   }
  ],
  "ai": {
-  "summary": "ภาพรวมระบบ Aetox VPS Ops ทำงานได้เสถียร คอนเทนเนอร์ออนไลน์ครบทั้ง 20/20 และบริการหลักพร้อมใช้งานทั้งหมด โดยยังมีจุดที่ต้องปรับจูนเรื่องระบบสำรองข้อมูลบางส่วนและลดภาระ CPU เพิ่มเติม",
+  "summary": "ระบบ Aetox VPS Ops ออนไลน์ครบทั้ง 20/20 คอนเทนเนอร์อย่างปลอดภัยและมีพื้นที่ดิสก์เหลือเฟือ โดยบริการหลักทำงานได้ต่อเนื่องแต่อยู่ระหว่างปรับปรุงระบบสำรองข้อมูลและการจัดการฐานข้อมูลบางส่วน",
   "highlights": [
-   "คอนเทนเนอร์ออนไลน์ครบ 20/20 ไม่มีบริการล่ม และใช้พื้นที่ดิสก์ไปเพียง 13%",
-   "ระบบงานอัตโนมัติมีอัตราสำเร็จสูงถึง 99.85% ในรอบ 24 ชั่วโมง พร้อมระบบเทรดที่ทำงานปกติต่อเนื่อง",
-   "ข้อมูลสำรองหลักอัปเดตล่าสุดเมื่อ 2 ชั่วโมงก่อน และมาตรการความปลอดภัยพื้นฐานทำงานครบถ้วน"
+   "คอนเทนเนอร์ทั้งหมด 20/20 ตัวทำงานสมบูรณ์ พร้อมระบบเฝ้าระวังอัตโนมัติตลอดเวลา",
+   "ความปลอดภัยและไฟร์วอลล์รัดกุม ใช้พื้นที่ดิสก์เพียง 13% และผ่านการตรวจสอบการกู้คืนล่าสุด",
+   "ระบบแจ้งเตือนประจำวันและการดูแลบอทเทรดทำงานตรงเวลาและกู้คืนตัวเองหลังรีบูตได้ราบรื่น"
   ],
-  "next": "ควรเร่งแก้ไขปัญหาการซิงค์ข้อมูลสำรองขึ้น GitHub ทดสอบการกู้คืนฐานข้อมูลให้ครบถ้วน และตรวจสอบสาเหตุที่โหลด CPU สูงขึ้น"
+  "next": "เร่งแก้ไขปัญหาการสำรองและซิงค์ข้อมูลที่ติดขัด รวมถึงจัดการข้อผิดพลาดการล้างข้อมูลในฐานข้อมูลและปรับสมดุลโหลดของเซิร์ฟเวอร์"
  }
 }
