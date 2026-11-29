@@ -1,14 +1,134 @@
 {
- "updated_at": "2026-11-30T05:00:44+07:00",
+ "updated_at": "2026-11-30T05:30:43+07:00",
  "containers": {
   "running": 20,
   "total": 20
  },
  "restore_test": "PASS",
  "disk_pct": 14,
- "backup_age_h": 2,
+ "backup_age_h": 3,
  "issues": [],
  "departments": [
+  {
+   "no": 1,
+   "name": "receptionist",
+   "status": "PASS",
+   "note": "cron 05:00 ทำงานตรงเวลา (`daily_audit_0500.log` START 05:00:01)"
+  },
+  {
+   "no": 2,
+   "name": "assistant",
+   "status": "PASS",
+   "note": "Daily briefing ส่งอัตโนมัติ (29 พ.ย. `TG_SENT=\"ok\":true`), รอบนี้เริ่มตามกำหนด"
+  },
+  {
+   "no": 3,
+   "name": "head-manager",
+   "status": "NEED_ACTION",
+   "note": "ไม่มี log ปิดเคส/MTTR ให้วัด KPI ≤5 นาที"
+  },
+  {
+   "no": 4,
+   "name": "executive",
+   "status": "NEED_ACTION",
+   "note": "รออนุมัติ 5 ข้อเร่งด่วน (สิทธิ์ GitHub, เลื่อน cron SQLite, เติมเครดิต API, ซ่อม Surreal dump, แก้ FK pruning)"
+  },
+  {
+   "no": 5,
+   "name": "hr-manager",
+   "status": "NEED_ACTION",
+   "note": "ยังไม่มีตารางคะแนน KPI รายแผนก/เกณฑ์ <75%"
+  },
+  {
+   "no": 6,
+   "name": "internal-audit",
+   "status": "FAIL",
+   "note": "ตรวจครบทุกชั้น แต่ GitHub backup ค้าง 5 คอมมิต → KPI \"ตรวจครบ 100%\" ไม่ผ่าน"
+  },
+  {
+   "no": 7,
+   "name": "server-infra",
+   "status": "NEED_ACTION",
+   "note": "RAM 32%, disk 15%, CPU busy 70% ผ่าน; แต่ load 10.20 บน 6 vCPU เกินเกณฑ์ (wine thread ของ MT5)"
+  },
+  {
+   "no": 8,
+   "name": "sys-admin",
+   "status": "NEED_ACTION",
+   "note": "20/20 containers Up, 6 endpoint ตอบปกติ; แต่ n8n มี 48 FK error + 72×402 /24 ชม."
+  },
+  {
+   "no": 9,
+   "name": "maintenance",
+   "status": "PASS",
+   "note": "weekly reboot 02:00 ทำตามแผน, MT5 ทั้ง 4 ตัวขึ้นเอง, ไม่มี CM ต้องกู้ระบบ"
+  },
+  {
+   "no": 10,
+   "name": "dba-admin",
+   "status": "NEED_ACTION",
+   "note": "DB 939M + WAL 10.3M, integrity ok; แต่ pruning insights ล้มด้วย FK ทุกชั่วโมง"
+  },
+  {
+   "no": 11,
+   "name": "backup-dr",
+   "status": "FAIL",
+   "note": "SQLite 29 พ.ย. หาย + Surreal md5 ซ้ำ 13 วัน + restore test 16 วัน"
+  },
+  {
+   "no": 12,
+   "name": "security-ops",
+   "status": "NEED_ACTION",
+   "note": "UFW active, ไม่มีพอร์ตหลุด, ไม่พิมพ์ [hidden] แต่มีไฟล์ auth สำรองค้างใน `backups/`"
+  },
+  {
+   "no": 13,
+   "name": "cleaner-cat",
+   "status": "NEED_ACTION",
+   "note": "พื้นที่ว่าง 86% ผ่านเกณฑ์ ≥30%; แต่ `/data/n8n` มีขยะ ~4.4G (รวม restore dirs)"
+  },
+  {
+   "no": 14,
+   "name": "operations",
+   "status": "NEED_ACTION",
+   "note": "workflow รายชั่วโมงล้มด้วย 402 `Payment required` 72 ครั้ง/24 ชม. + cron site ชนกัน 12 ครั้ง rejected"
+  },
+  {
+   "no": 15,
+   "name": "watchdog",
+   "status": "NEED_ACTION",
+   "note": "heartbeat ทุก 1 นาที `issues=0` ต่อเนื่อง, ครอบ container + พอร์ต; แต่ไม่ตรวจ backup freshness/disk → 3 ข้อ FAIL ไม่มีใค"
+  },
+  {
+   "no": 16,
+   "name": "quant-ops",
+   "status": "PASS",
+   "note": "mt5-2/3/4/5 `status=OK`, `scheduled_0500 RELOAD rc=0` ทั้ง 4 (XM 108780439, HFM 235237880 XAUUSD H1)"
+  },
+  {
+   "no": 17,
+   "name": "deepresearch",
+   "status": "NEED_ACTION",
+   "note": "ยังไม่มีเอกสาร root cause FK/insights pruning และ 402 ให้ sys-admin"
+  },
+  {
+   "no": 18,
+   "name": "doc-control",
+   "status": "FAIL",
+   "note": "Pages sync ผ่าน (main=origin, 200); แต่ `n8n-backup` 403 ค้าง 5 คอมมิต และ repo harness เองไม่มี remote + ค้าง 4 ไฟล์แก้"
+  },
+  {
+   "no": 19,
+   "name": "accounting",
+   "status": "NEED_ACTION",
+   "note": "ไม่มีข้อมูลต้นทุน VPS/API หรือ P&L ในรอบนี้ (แม้มี 402 = เครดิตหมด ควรสรุปค่าใช้จ่าย)"
+  },
+  {
+   "no": 20,
+   "name": "qa-100",
+   "status": "NEED_ACTION",
+   "note": "มี FAIL 3 + NEED_ACTION 13 → ไม่ให้ sign-off 100%"
+  },
   {
    "no": 1,
    "name": "receptionist",
@@ -131,13 +251,13 @@
   }
  ],
  "ai": {
-  "summary": "ระบบหลักออนไลน์ครบทั้ง 20 คอนเทนเนอร์และมีพื้นที่ดิสก์ว่างเพียงพอถึง 86% โดยภาพรวมยังคงให้บริการได้อย่างต่อเนื่อง แต่พบจุดที่ต้องเร่งปรับปรุงด้านการสำรองข้อมูลและเสถียรภาพของการทำงานเบื้องหลังบางส่วน",
+  "summary": "ระบบ Aetox VPS Ops โดยรวมทำงานได้อย่างเสถียร คอนเทนเนอร์ออนไลน์ครบ 20/20 ตัว และมีพื้นที่ดิสก์ว่างถึง 86% อย่างไรก็ตามยังมีจุดที่ต้องแก้ไขเร่งด่วนเรื่องระบบสำรองข้อมูลและการจัดการข้อผิดพลาดบางส่วน",
   "highlights": [
-   "คอนเทนเนอร์ทั้งหมด 20 รายการและบริการหลักทำงานปกติ พร้อมระบบเฝ้าระวังอัตโนมัติตลอดเวลา",
-   "ระบบความปลอดภัยและไฟร์วอลล์ทำงานได้ตามมาตรฐาน ไม่มีพอร์ตที่เปิดรั่วไหลออกสู่ภายนอก",
-   "ระบบเทรดอัตโนมัติและการบำรุงรักษารายสัปดาห์ทำงานได้ราบรื่นและกู้คืนตัวเองหลังรีบูตได้ครบถ้วน",
-   "การสรุปรายงานประจำวันและการตรวจสอบระบบช่วงเช้าทำงานได้ตรงตามกำหนดเวลา"
+   "คอนเทนเนอร์ทั้งหมด 20/20 ตัวทำงานปกติ พร้อมระบบเฝ้าระวังตรวจสอบสถานะทุก 1 นาที",
+   "ระบบสรุปรายงานประจำวันและตารางงานอัตโนมัติทำงานตรงเวลาสม่ำเสมอ",
+   "ระบบเทรดอัตโนมัติทั้ง 4 ชุดทำงานปกติและกู้คืนตัวเองได้สมบูรณ์หลังรีบูตประจำสัปดาห์",
+   "การป้องกันความปลอดภัยเครือข่ายแน่นหนา ไม่มีพอร์ตที่ไม่พึงประสงค์เปิดสู่ภายนอก"
   ],
-  "next": "เร่งแก้ไขระบบสำรองข้อมูลที่ยังตกหล่น ปรับปรุงฐานข้อมูลให้เคลียร์ประวัติได้สมบูรณ์ และลดภาระโหลดของเซิร์ฟเวอร์ให้สมดุลยิ่งขึ้น"
+  "next": "ควรเร่งแก้ไขสิทธิ์การสำรองข้อมูลขึ้นคลาวด์ เติมเครดิต API แก้ไขปัญหาการล้างข้อมูลฐานข้อมูล และทำความสะอาดไฟล์ค้างสะสมเพื่อลดภาระระบบ"
  }
 }
