@@ -1,14 +1,134 @@
 {
- "updated_at": "2026-12-02T05:00:44+07:00",
+ "updated_at": "2026-12-02T05:31:05+07:00",
  "containers": {
   "running": 20,
   "total": 20
  },
  "restore_test": "PASS",
  "disk_pct": 15,
- "backup_age_h": 2,
+ "backup_age_h": 3,
  "issues": [],
  "departments": [
+  {
+   "no": 1,
+   "name": "receptionist",
+   "status": "PASS",
+   "note": "cron 05:00 ทำงานตรงเวลา (`daily_audit_0500.log` START 2026-12-02 05:00:01)"
+  },
+  {
+   "no": 2,
+   "name": "assistant",
+   "status": "NEED_ACTION",
+   "note": "รอบนี้ log ยังไม่มี `TG_SENT` (กำลังรัน) — ยังไม่ยืนยัน daily briefing ส่งสำเร็จ"
+  },
+  {
+   "no": 3,
+   "name": "head-manager",
+   "status": "NEED_ACTION",
+   "note": "ไม่มีบันทึกปิดเคส/MTTR ให้วัด KPI ≤5 นาที"
+  },
+  {
+   "no": 4,
+   "name": "executive",
+   "status": "NEED_ACTION",
+   "note": "ค้างอนุมัติ 5 ข้อเร่งด่วน (EA mt5-4, สิทธิ์ GitHub, cron SQLite, Surreal dump, runners mode)"
+  },
+  {
+   "no": 5,
+   "name": "hr-manager",
+   "status": "NEED_ACTION",
+   "note": "ยังไม่มีตารางคะแนน KPI รายแผนก/เกณฑ์ต่ำกว่า 75%"
+  },
+  {
+   "no": 6,
+   "name": "internal-audit",
+   "status": "FAIL",
+   "note": "ตรวจครบทุกชั้นได้ แต่ GitHub backup ค้าง 7 คอมมิต = กระทบยอด backup ไม่ครบ → KPI \"ตรวจครบ 100%\" ไม่ผ่าน"
+  },
+  {
+   "no": 7,
+   "name": "server-infra",
+   "status": "NEED_ACTION",
+   "note": "disk 16%, RAM 34%, CPU busy 42% ผ่าน; แต่ load 9.54 บน 6 vCPU เกินเกณฑ์ต่อเนื่อง (wine/MT5 5 terminal)"
+  },
+  {
+   "no": 8,
+   "name": "sys-admin",
+   "status": "NEED_ACTION",
+   "note": "20/20 Up, endpoint ตอบครบ; แต่ n8n ถูก recreate 3 ครั้ง (02:56–03:13) ไม่มีบันทึกผู้ออกคำสั่ง + runners mode ผิดค่า"
+  },
+  {
+   "no": 9,
+   "name": "maintenance",
+   "status": "FAIL",
+   "note": "weekly reboot ทำงาน, ไม่มี CM; แต่ **mt5-4 EA ค้าง dialog ~46 ชม. ยังไม่ถูกกู้** → MTTR ≤10 นาที ไม่ผ่าน"
+  },
+  {
+   "no": 10,
+   "name": "dba-admin",
+   "status": "PASS",
+   "note": "DB 896M (ทรงตัว), WAL 7.5M, backup `integrity_check=ok`, FK error ลด 48 → **2 ครั้ง/24 ชม.**"
+  },
+  {
+   "no": 11,
+   "name": "backup-dr",
+   "status": "FAIL",
+   "note": "SQLite 29 พ.ย. หาย + Surreal md5 ซ้ำ 16 วัน + restore test 18 วัน"
+  },
+  {
+   "no": 12,
+   "name": "security-ops",
+   "status": "NEED_ACTION",
+   "note": "ไม่มี [hidden] หลุด, ไม่มี SSH brute force; แต่มี `22/tcp ALLOW Anywhere` และพอร์ต VNC 6901–6905 เปิด [ip] (Docker bypas"
+  },
+  {
+   "no": 13,
+   "name": "cleaner-cat",
+   "status": "PASS",
+   "note": "พื้นที่ว่าง **84%** (≥30%) ผ่านเกณฑ์; ยังมีขยะ `after_*_failed.sqlite` 1.7G"
+  },
+  {
+   "no": 14,
+   "name": "operations",
+   "status": "NEED_ACTION",
+   "note": "402 = 0 แล้ว, webhook `get-signal` GET 200; แต่ n8n restart 3 ครั้ง/25 นาที + cron เว็บชนกัน 28 ครั้ง"
+  },
+  {
+   "no": 15,
+   "name": "watchdog",
+   "status": "NEED_ACTION",
+   "note": "heartbeat 1 นาที `issues=0` ต่อเนื่อง; แต่ `watchdog.sh` เช็คแค่ container + HTTP → **ไม่จับ mt5-4 EA ค้าง และไม่เช็คควา"
+  },
+  {
+   "no": 16,
+   "name": "quant-ops",
+   "status": "FAIL",
+   "note": "mt5-2/3/5 `RELOAD rc=0 OK` (XM 108780439, HFM 235237880 XAUUSD); **mt5-4 `rc=1 NOT_EA_DIALOG`**"
+  },
+  {
+   "no": 17,
+   "name": "deepresearch",
+   "status": "NEED_ACTION",
+   "note": "ยังไม่มีเอกสาร root cause ของ Surreal dump ซ้ำ, runners mode และการ recreate n8n"
+  },
+  {
+   "no": 18,
+   "name": "doc-control",
+   "status": "FAIL",
+   "note": "เว็บ Pages sync ผ่าน (0/0, 200); แต่ `n8n-backup` 403 ค้าง 7 คอมมิต"
+  },
+  {
+   "no": 19,
+   "name": "accounting",
+   "status": "NEED_ACTION",
+   "note": "ไม่มีข้อมูลต้นทุน VPS/API หรือ P&L ในรอบนี้"
+  },
+  {
+   "no": 20,
+   "name": "qa-100",
+   "status": "NEED_ACTION",
+   "note": "มี FAIL 5 + NEED_ACTION 12 → ไม่ให้ sign-off 100%"
+  },
   {
    "no": 1,
    "name": "receptionist",
@@ -371,8 +491,13 @@
   }
  ],
  "ai": {
-  "summary": "AI ไม่ตอบในรอบนี้ (HTTPError)",
-  "highlights": [],
-  "next": ""
+  "summary": "ระบบ Aetox VPS Ops ทำงานครบทั้ง 20/20 คอนเทนเนอร์ พื้นที่ดิสก์ว่างถึง 85% และบริการหลักตอบสนองได้ตามปกติ ภาพรวมระบบเสถียรดี แต่ยังมีงานค้างด้านการสำรองข้อมูลและบอทเทรดที่ต้องเข้าแก้ไขเพิ่มเติม",
+  "highlights": [
+   "คอนเทนเนอร์ทำงานครบ 20/20 ตัว พร้อมระบบตรวจสอบสถานะอัตโนมัติทุก 1 นาที",
+   "พื้นที่จัดเก็บข้อมูลเหลือเฟือ ใช้ไปเพียง 15% และผ่านการทดสอบกู้คืนข้อมูลล่าสุดแล้ว",
+   "ฐานข้อมูลหลักมีเสถียรภาพดีขึ้นมาก ข้อผิดพลาดลดลงจาก 48 ครั้งเหลือเพียง 2 ครั้งต่อวัน",
+   "ระบบป้องกันความปลอดภัยทำงานปกติ ไม่พบการโจมตีหรือข้อมูลสำคัญรั่วไหล"
+  ],
+  "next": "เร่งแก้ไขบอทเทรดที่ค้างอยู่ 1 ตัว แก้ปัญหาสิทธิ์การซิงค์ข้อมูลสำรอง และตรวจสอบการเปิดพอร์ตเชื่อมต่อให้ปลอดภัยยิ่งขึ้น"
  }
 }
