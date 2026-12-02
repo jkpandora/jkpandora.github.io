@@ -1,5 +1,12 @@
 [
  {
+  "t": "2026-12-03T05:32+07:00",
+  "mode": "live",
+  "containers": "20/20",
+  "issues": 0,
+  "summary": "AI ไม่ตอบในรอบนี้ (JSONDecodeError)"
+ },
+ {
   "t": "2026-12-03T05:01+07:00",
   "mode": "live",
   "containers": "20/20",
