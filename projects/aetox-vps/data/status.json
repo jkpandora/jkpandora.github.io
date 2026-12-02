@@ -1,12 +1,12 @@
 {
- "updated_at": "2026-12-03T05:01:46+07:00",
+ "updated_at": "2026-12-03T05:32:07+07:00",
  "containers": {
   "running": 20,
   "total": 20
  },
  "restore_test": "PASS",
  "disk_pct": 16,
- "backup_age_h": 2,
+ "backup_age_h": 3,
  "issues": [],
  "departments": [
   {
@@ -488,16 +488,131 @@
    "name": "qa-100",
    "status": "NEED_ACTION",
    "note": "มี FAIL 3 + NEED_ACTION 12 → ไม่ให้ sign-off 100%"
+  },
+  {
+   "no": 1,
+   "name": "Argon Core Analyst",
+   "status": "PASS",
+   "note": "กำหนดขอบเขตจาก TEAM_AGENTS.md + SYSTEM_CONFIGURATION.md, ไม่มีคำสั่งเสี่ยงถูกเรียกใช้"
+  },
+  {
+   "no": 2,
+   "name": "Chief Orchestrator",
+   "status": "PASS",
+   "note": "จัดลำดับความเร่งด่วน 3 ข้อ: mt5-4 EA dialog → GitHub 403 → SSH 22 เปิดสาธารณะ"
+  },
+  {
+   "no": 3,
+   "name": "Context & Memory Architect",
+   "status": "PASS",
+   "note": "อ่าน TEAM_AGENTS.md, SYSTEM_CONFIGURATION.md, audit_kpi.md รอบก่อน (486 บรรทัด)"
+  },
+  {
+   "no": 4,
+   "name": "Master QA & Spec Validator",
+   "status": "NEED_ACTION",
+   "note": "ตรวจ acceptance ครบทุกข้อที่มีหลักฐาน; ไม่ให้ sign-off 100% เพราะมี FAIL 3"
+  },
+  {
+   "no": 5,
+   "name": "Linux VPS & SSH Commander",
+   "status": "NEED_ACTION",
+   "note": "uptime 4 วัน 2:57, RAM 5.9/17Gi (34%), CPU idle 68%, load 6.2–8.6 บน 6 vCPU (เกิน 1.0/core) จาก MT5 5 ตัว + jts_bot ~20%"
+  },
+  {
+   "no": 6,
+   "name": "Docker & Coolify Architect",
+   "status": "PASS",
+   "note": "20 containers Up ทั้งหมด, 0 restarting, coolify/coolify-db/redis/proxy/sentinel healthy; images 20.41GB reclaimable 702M"
+  },
+  {
+   "no": 7,
+   "name": "Database & Storage Admin",
+   "status": "NEED_ACTION",
+   "note": "`/data/n8n/database.sqlite` 939MB integrity ok; แต่ log n8n พบ `FOREIGN [hidden] constraint failed` 38 ครั้งใน 400 บรรทั"
+  },
+  {
+   "no": 8,
+   "name": "Security & Credential Guardian",
+   "status": "FAIL",
+   "note": "UFW active (default deny), DOCKER-USER DROP 6901-6905/8502/8080/5055/3005, fail2ban 2 jail (sshd/recidive) banned 0, ไม่"
+  },
+  {
+   "no": 9,
+   "name": "n8n Workflow Master",
+   "status": "NEED_ACTION",
+   "note": "15 workflows active, `/healthz` 200 ใน 3.6ms, 10,415 execution/24h, error 38 ครั้ง/24h (0.36%) กระจาย 5 workflow: Gold M"
+  },
+  {
+   "no": 10,
+   "name": "Webhook & Messaging",
+   "status": "PASS",
+   "note": "[ip]:5678 ตอบปกติ, mt5-2/3/5 RELOAD rc=0 (XM 108780439, HFM 235237880 XAUUSD H1), LINE/Telegram cron ทำงาน"
+  },
+  {
+   "no": 11,
+   "name": "LLM & Prompt Routing",
+   "status": "PASS",
+   "note": "`ai_daily.log` ok:true 04:40, cron OpenAI/OpenRouter/DeepSeek 06:00 ครบ, ไม่มี error routing ในช่วงตรวจ"
+  },
+  {
+   "no": 12,
+   "name": "Error Recovery & Watchdog",
+   "status": "NEED_ACTION",
+   "note": "watchdog ทุก 1 นาที, 13,530 heartbeat, `issues=0`; **แต่ไม่แจ้งเตือน backup freshness / disk / EA dialog** (mt5-4 UNKNOW"
+  },
+  {
+   "no": 13,
+   "name": "SMC & Market Structure Strategist",
+   "status": "NEED_ACTION",
+   "note": "`library/docs/` ว่าง 0 ไฟล์ → ไม่มีเอกสารกลยุทธ์/market structure ให้อ้างอิง"
+  },
+  {
+   "no": 14,
+   "name": "MQL5/Pine Developer",
+   "status": "FAIL",
+   "note": "mt5-4 `status=UNKNOWN` ตั้งแต่ 04:10 ถึง 05:00, RELOAD scheduled_0500 **rc=1 `NOT_EA_DIALOG: JTS_Pro_EA 3.00 (XAUUSD,M15"
+  },
+  {
+   "no": 15,
+   "name": "Market Data & Signal Pipeline",
+   "status": "NEED_ACTION",
+   "note": "ไม่พบไฟล์ `signal*.txt` ใน `library/mt5_ea` (ใหม่กว่า 7 วัน) → ตรวจ dedup/freshness ไม่ได้จากหลักฐานฝั่ง VPS"
+  },
+  {
+   "no": 16,
+   "name": "Risk & Execution Auditor",
+   "status": "NEED_ACTION",
+   "note": "ไม่มีข้อมูล lot/SL/TP/drawdown ในรอบตรวจ (อ่านได้แค่อย่างเดียว); mt5-4 ยังไม่พร้อมเทรด"
+  },
+  {
+   "no": 17,
+   "name": "Git & GitHub Backup Automator",
+   "status": "FAIL",
+   "note": "`n8n-backup` ค้าง **8 คอมมิต** เหนือ origin; `git ls-remote` → `Write access to repository not granted` + HTTP 403; repo"
+  },
+  {
+   "no": 18,
+   "name": "Open Notebook & Knowledge Curator",
+   "status": "NEED_ACTION",
+   "note": "SurrealDB ตอบ `SELECT count()` = 0 ทั้ง notebook/source/note; `open-notebook/surreal_data` 4K → ความรู้ว่างเปล่า"
+  },
+  {
+   "no": 19,
+   "name": "Script & Tooling Developer",
+   "status": "NEED_ACTION",
+   "note": "cron ครบ (watchdog, n8n sqlite 02:00, surreal 03:00, publish 3 รอบ, EA watchdog 5 นาที); แต่ `library/logs/backup.log` ="
+  },
+  {
+   "no": 20,
+   "name": "Dashboard & Reporting",
+   "status": "PASS",
+   "note": "รายงานนี้ + append audit_kpi.md สำเร็จ; เว็บ `jkpandora.github.io` push ล่าสุด 04:40 (ahead 0)"
   }
  ],
  "ai": {
-  "summary": "ระบบ Aetox VPS Ops ออนไลน์ครบทั้ง 20 คอนเทนเนอร์ พื้นที่ดิสก์เหลือเฟือ 84% และผ่านการทดสอบกู้คืนข้อมูลเรียบร้อยดี โดยมีงานปรับปรุงบางส่วนที่กำลังติดตามแก้ไขเพื่อให้ระบบทำงานได้เต็มประสิทธิภาพครับ",
-  "highlights": [
-   "บริการหลักทั้งหมด 20/20 คอนเทนเนอร์ทำงานต่อเนื่อง พร้อมระบบเฝ้าระวังอัตโนมัติทุกนาที",
-   "ฐานข้อมูลมีความเสถียร ผ่านการตรวจความสมบูรณ์ และลดข้อผิดพลาดรายวันลงได้ชัดเจน",
-   "พื้นที่จัดเก็บข้อมูลใช้ไปเพียง 16% และข้อมูลสำรองล่าสุดอัปเดตเมื่อ 2 ชั่วโมงที่ผ่านมา",
-   "ระบบเทรดอัตโนมัติส่วนใหญ่และเวิร์กโฟลว์หลักตอบสนองและทำงานได้ตามตารางเวลา"
-  ],
-  "next": "สิ่งที่ควรทำต่อคือแก้ไขระบบเทรดที่ค้างอยู่ 1 จุด ปลดล็อกสิทธิ์การสำรองข้อมูลระยะไกล และปรับแต่งความปลอดภัยกับเสถียรภาพของระบบอัตโนมัติให้สมบูรณ์ครับ"
+  "summary": "AI ไม่ตอบในรอบนี้ (JSONDecodeError)",
+  "highlights": [],
+  "next": ""
  }
 }
