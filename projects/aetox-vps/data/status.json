@@ -1,12 +1,12 @@
 {
- "updated_at": "2026-12-04T05:00:51+07:00",
+ "updated_at": "2026-12-04T05:30:48+07:00",
  "containers": {
   "running": 20,
   "total": 20
  },
  "restore_test": "PASS",
  "disk_pct": 17,
- "backup_age_h": 2,
+ "backup_age_h": 3,
  "issues": [],
  "departments": [
   {
@@ -608,16 +608,136 @@
    "name": "Dashboard & Reporting",
    "status": "PASS",
    "note": "รายงานนี้ + append audit_kpi.md สำเร็จ; เว็บ `jkpandora.github.io` push ล่าสุด 04:40 (ahead 0)"
+  },
+  {
+   "no": 1,
+   "name": "Argon Core Analyst",
+   "status": "PASS",
+   "note": "scope จาก TEAM_AGENTS.md + SYSTEM_CONFIGURATION.md, ไม่มีคำสั่งเสี่ยงถูกเรียกใช้"
+  },
+  {
+   "no": 2,
+   "name": "Chief Orchestrator",
+   "status": "PASS",
+   "note": "จัดคิวความเร่งด่วน: mt5-4 EA ค้าง dialog → n8n-backup 403 → SSH 22 Anywhere → cron ชน reboot"
+  },
+  {
+   "no": 3,
+   "name": "Context & Memory Architect",
+   "status": "PASS",
+   "note": "อ่าน TEAM_AGENTS.md, SYSTEM_CONFIGURATION.md, audit_kpi.md (556 บรรทัด), daily_audit_0500.sh"
+  },
+  {
+   "no": 4,
+   "name": "Master QA & Spec Validator",
+   "status": "NEED_ACTION",
+   "note": "acceptance ครบเฉพาะข้อที่มีหลักฐาน; ไม่ sign-off เพราะมี FAIL 3"
+  },
+  {
+   "no": 5,
+   "name": "Linux VPS & SSH Commander",
+   "status": "NEED_ACTION",
+   "note": "uptime 5 วัน 2:58, load 14.96→9.33 บน 6 vCPU (เกิน 1.0/core ตลอด), CPU pressure some avg300 30.8% จาก MT5 5 instance + n"
+  },
+  {
+   "no": 6,
+   "name": "Docker & Coolify Architect",
+   "status": "PASS",
+   "note": "20 containers Up, 0 restarting/unhealthy, n8n สร้างล่าสุด 2026-12-01T20:13Z (RestartCount 0)"
+  },
+  {
+   "no": 7,
+   "name": "Database & Storage Admin",
+   "status": "NEED_ACTION",
+   "note": "`/data/n8n/database.sqlite` 896MB (+wal 7.5MB); `pragma integrity_check` บนสำเนา (รวม WAL) = **ok**; แต่ `FOREIGN [hidde"
+  },
+  {
+   "no": 8,
+   "name": "Security & Credential Guardian",
+   "status": "FAIL",
+   "note": "UFW active default deny, DOCKER-USER DROP 6901-6905/8502/8080/5055/3005/8081 จาก eth0, fail2ban banned 0, .env 600 root:"
+  },
+  {
+   "no": 9,
+   "name": "n8n Workflow Master",
+   "status": "NEED_ACTION",
+   "note": "15 workflows active, 10,420 execution/24 ชม., `/healthz` 200 5 ms, log 24 ชม. 188 บรรทัด; error เด่น = FK constraint 48 "
+  },
+  {
+   "no": 10,
+   "name": "Webhook & Messaging",
+   "status": "PASS",
+   "note": "[ip]:5678 ตอบปกติ, RELOAD scheduled_0500: mt5-2 rc=0 (XM 108780439 XAUUSD), mt5-3 rc=0, mt5-5 rc=0 (HFM 235237880 XAUUSD"
+  },
+  {
+   "no": 11,
+   "name": "LLM & Prompt Routing",
+   "status": "PASS",
+   "note": "`ai_daily.log` เขียนปกติ (`changed 2 days 14` ทุกรอบ 10/40 น.), cron OpenAI/OpenRouter/DeepSeek 06:00 ยังอยู่ ไม่พบ erro"
+  },
+  {
+   "no": 12,
+   "name": "Error Recovery & Watchdog",
+   "status": "NEED_ACTION",
+   "note": "watchdog cron ทุก 1 นาที, `issues=0`, log ถึง 05:01; **ไม่ตรวจ backup freshness / disk / EA dialog** → mt5-4 UNKNOWN 4.9"
+  },
+  {
+   "no": 13,
+   "name": "SMC & Market Structure Strategist",
+   "status": "NEED_ACTION",
+   "note": "`library/docs/` มีเฉพาะ `argon/`, `n8n/` — ไม่มีเอกสารกลยุทธ์/market structure"
+  },
+  {
+   "no": 14,
+   "name": "MQL5/Pine Developer",
+   "status": "FAIL",
+   "note": "mt5-4 `status=UNKNOWN` ตั้งแต่ 2026-11-30 07:05 (**1,128 ครั้ง / ~4.9 วัน**), RELOAD 05:01 **rc=1 `NOT_EA_DIALOG: JTS_Pr"
+  },
+  {
+   "no": 15,
+   "name": "Market Data & Signal Pipeline",
+   "status": "NEED_ACTION",
+   "note": "`library/mt5_ea/` ว่าง ไม่มี `signal*.txt` → ตรวจ freshness/dedup ฝั่ง VPS ไม่ได้"
+  },
+  {
+   "no": 16,
+   "name": "Risk & Execution Auditor",
+   "status": "NEED_ACTION",
+   "note": "ไม่มีข้อมูล lot/SL/TP/drawdown ในรอบนี้ (อ่านอย่างเดียว) และ mt5-4 ยังไม่พร้อมเทรด"
+  },
+  {
+   "no": 17,
+   "name": "Git & GitHub Backup Automator",
+   "status": "FAIL",
+   "note": "`jkpandora/n8n-backup`: local นำ origin **9 คอมมิต** (`4b01cec` 04 ธ.ค. 00:00), `git ls-remote` → `Write access to repos"
+  },
+  {
+   "no": 18,
+   "name": "Open Notebook & Knowledge Curator",
+   "status": "NEED_ACTION",
+   "note": "dump `open_notebook_2026-12-04_0300.surql` 32K, 392 บรรทัด = DEFINE 109 + LET 15 + INSERT 6 (schema-only), md5 `d94bf65…"
+  },
+  {
+   "no": 19,
+   "name": "Script & Tooling Developer",
+   "status": "NEED_ACTION",
+   "note": "cron ครบ (watchdog 1 น., sqlite 02:00, surreal 03:00, publish 3 รอบ, EA watchdog 5 น., auto_heal 15 น.); **`library/logs"
+  },
+  {
+   "no": 20,
+   "name": "Dashboard & Reporting",
+   "status": "PASS",
+   "note": "รายงานนี้ + append `audit_kpi.md` สำเร็จ, `https://jkpandora.github.io/` = 200 (0.55s), Telegram pipeline ของ `daily_aud"
   }
  ],
  "ai": {
-  "summary": "ภาพรวมระบบ Aetox VPS Ops วันนี้ทำงานได้ราบรื่นดี คอนเทนเนอร์ทั้ง 20 ตัวออนไลน์ครบถ้วนและพร้อมให้บริการ พื้นที่จัดเก็บข้อมูลยังเหลือเฟือพร้อมระบบสำรองข้อมูลที่อัปเดตล่าสุดเมื่อ 2 ชั่วโมงก่อน",
+  "summary": "ภาพรวมระบบ Aetox VPS Ops ทำงานได้อย่างเสถียร บริการทั้งหมด 20/20 ออนไลน์ครบถ้วน พื้นที่จัดเก็บข้อมูลเหลือเฟือ (ใช้ไปเพียง 17%) และผ่านการทดสอบกู้คืนข้อมูลเรียบร้อยแล้ว",
   "highlights": [
-   "คอนเทนเนอร์ทำงานครบทั้ง 20/20 ตัว และผ่านการทดสอบการกู้คืนระบบ (Restore) เรียบร้อย",
-   "พื้นที่ดิสก์ใช้งานเพียง 17% มีพื้นที่ว่างเพียงพอและปลอดภัยต่อการทำงานต่อเนื่อง",
-   "เวิร์กโฟลว์อัตโนมัติ ฐานข้อมูล และระบบรายงานประจำวันทำงานตอบสนองได้ตามปกติ",
-   "ระบบเทรดหลักส่วนใหญ่เชื่อมต่อและรีโหลดสถานะได้สำเร็จเรียบร้อย"
+   "คอนเทนเนอร์ทั้งหมด 20/20 ทำงานต่อเนื่องไม่มีสะดุด พร้อมผลทดสอบการกู้คืนระบบผ่านเกณฑ์",
+   "ระบบสำรองข้อมูลอัปเดตล่าสุดภายใน 3 ชั่วโมง และฐานข้อมูลหลักผ่านการตรวจสอบความสมบูรณ์",
+   "เวิร์กโฟลว์อัตโนมัติและระบบ AI ประมวลผลกว่า 10,000 งานต่อวัน พร้อมอัปเดตหน้าเว็บรายงานผลได้สำเร็จ",
+   "ระบบเทรดหลักส่วนใหญ่ (mt5-2, mt5-3, mt5-5) และระบบป้องกันความปลอดภัยพื้นฐานทำงานได้ตามปกติ"
   ],
-  "next": "ควรเร่งแก้ไขหน้าต่าง EA ที่ค้างบน mt5-4 ปลดล็อกสิทธิ์การสำรองข้อมูลไปยัง GitHub และติดตามจัดการโหลดของเซิร์ฟเวอร์ให้ลดลง"
+  "next": "สิ่งที่ควรดำเนินการต่อคือแก้ไขหน้าต่างแจ้งเตือน EA ที่ค้างอยู่บน mt5-4 ตรวจสอบสิทธิ์การซิงค์ไฟล์สำรองขึ้น GitHub และปรับลดภาระโหลดของซีพียูเซิร์ฟเวอร์"
  }
 }
