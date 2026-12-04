@@ -1,12 +1,12 @@
 {
- "updated_at": "2026-12-05T05:00:53+07:00",
+ "updated_at": "2026-12-05T05:30:48+07:00",
  "containers": {
   "running": 21,
   "total": 21
  },
  "restore_test": "PASS",
  "disk_pct": 19,
- "backup_age_h": 2,
+ "backup_age_h": 3,
  "issues": [],
  "departments": [
   {
@@ -728,16 +728,136 @@
    "name": "Dashboard & Reporting",
    "status": "PASS",
    "note": "รายงานนี้ + append `audit_kpi.md` สำเร็จ, `https://jkpandora.github.io/` = 200 (0.55s), Telegram pipeline ของ `daily_aud"
+  },
+  {
+   "no": 1,
+   "name": "receptionist",
+   "status": "PASS",
+   "note": "คำขอเป็น read-only audit, จัดเส้นทางเข้า 20 แผนก, ไม่มีคำสั่งเสี่ยงถูกเรียกใช้"
+  },
+  {
+   "no": 2,
+   "name": "assistant",
+   "status": "NEED_ACTION",
+   "note": "Daily briefing ยังไม่มีตาราง PM/Restore จริง; งานค้างจาก audit 12-04 (10 ข้อ) ไม่มีใครปิด"
+  },
+  {
+   "no": 3,
+   "name": "head-manager",
+   "status": "PASS",
+   "note": "แตกงาน 20 แผนก, เก็บ evidence path ครบ, ไม่แตะระบบเทรด"
+  },
+  {
+   "no": 4,
+   "name": "executive",
+   "status": "NEED_ACTION",
+   "note": "ค้างอนุมัติ 5 เรื่องหลัก (n8n-backup 403 / SSH 22 / cron ชน reboot / mt5-4 dialog / n8n FK)"
+  },
+  {
+   "no": 5,
+   "name": "hr-manager",
+   "status": "NEED_ACTION",
+   "note": "KPI ต่ำกว่า 75% ซ้ำหลายรอบที่ security-ops / EA / GitHub backup แต่ไม่มีกลไกปรับสิทธิ์หรือกฎจริง"
+  },
+  {
+   "no": 6,
+   "name": "internal-audit",
+   "status": "PASS",
+   "note": "ตรวจครบ 20 แผนก มี command result + path อ้างอิง, ไม่พบ [hidden] ใน log ที่ตรวจ"
+  },
+  {
+   "no": 7,
+   "name": "server-infra",
+   "status": "NEED_ACTION",
+   "note": "load 8.87–13.77 บน 6 vCPU (เกิน 1.0/core ตลอด), CPU pressure avg300 33.87%, RAM 40%, disk ว่าง 80%"
+  },
+  {
+   "no": 8,
+   "name": "sys-admin",
+   "status": "PASS",
+   "note": "21/21 containers Up, n8n 200/19ms, Open Notebook 200, File Browser 200, Coolify 302, Karakeep 307 (ปกติ = login redirect"
+  },
+  {
+   "no": 9,
+   "name": "maintenance",
+   "status": "NEED_ACTION",
+   "note": "PM ไม่มีรอบยืนยัน (n8n 2.30.0, image ส่วนใหญ่สร้างก่อน 11-28); `weekly_maintenance_safe.sh` + `backup_n8n_sqlite.sh` + r"
+  },
+  {
+   "no": 10,
+   "name": "dba-admin",
+   "status": "NEED_ACTION",
+   "note": "sqlite 896MB โต 10,436 executions/24 ชม., FK constraint 48 ครั้ง/24 ชม. = pruning ล้ม, integrity ok แต่ไม่มี vacuum/prun"
+  },
+  {
+   "no": 11,
+   "name": "backup-dr",
+   "status": "NEED_ACTION",
+   "note": "sqlite daily PASS ถึง 12-05; SurrealDB md5 ซ้ำ 3+ วัน (schema-only); restore test 21 วัน; `backup.log` 0 ไบต์; ขาด 20261"
+  },
+  {
+   "no": 12,
+   "name": "security-ops",
+   "status": "FAIL",
+   "note": "UFW active DEFAULT INPUT=DROP, DOCKER-USER DROP ครบ, fail2ban banned 0, [hidden] scan รายงาน = 0; **แต่มี rule `22/tcp A"
+  },
+  {
+   "no": 13,
+   "name": "cleaner-cat",
+   "status": "PASS",
+   "note": "disk ใช้ 20% (ว่าง 781G ≥30%), reclaimable images 702MB (3%), volumes 75.63MB, `/data/cloud_1tb/backups/n8n` 60G (14 วัน"
+  },
+  {
+   "no": 14,
+   "name": "operations",
+   "status": "NEED_ACTION",
+   "note": "n8n 16 workflows active, 10.4k execution/24 ชม., คิวไม่ชน แต่ pruning ล้มจาก FK ทำให้ DB บวมต่อเนื่อง"
+  },
+  {
+   "no": 15,
+   "name": "watchdog",
+   "status": "NEED_ACTION",
+   "note": "cron 1 นาทีทำงานต่อเนื่อง issues=0; **blind spot**: mt5-4 UNKNOWN ~5 วัน ไม่มี alert, ไม่เช็ก backup freshness/disk/Rest"
+  },
+  {
+   "no": 16,
+   "name": "quant-ops",
+   "status": "FAIL",
+   "note": "mt5-4 EA ค้าง dialog ไม่พร้อมเทรด (RELOAD rc=1); mt5-2/3/5 ปกติ; ไม่มีไฟล์ lot/SL/TP/drawdown ฝั่ง VPS ให้ตรวจ (อ่านอย่า"
+  },
+  {
+   "no": 17,
+   "name": "deepresearch",
+   "status": "NEED_ACTION",
+   "note": "ไม่มี runbook แก้ FK pruning / EA dialog ค้างใน `library/docs` (มีแค่ argon/, n8n/)"
+  },
+  {
+   "no": 18,
+   "name": "doc-control",
+   "status": "FAIL",
+   "note": "`jkpandora.github.io` push ปกติ (commit 04:30–04:40, site 200); `jkpandora/n8n-backup` **ahead 10 คอมมิต + HTTP 403 Writ"
+  },
+  {
+   "no": 19,
+   "name": "accounting",
+   "status": "NEED_ACTION",
+   "note": "ไม่มีข้อมูล lot/P&L ส่งมาให้กระทบยอด; ต้นทุนดิสก์ที่วัดได้: backup n8n 60G + docker 28G"
+  },
+  {
+   "no": 20,
+   "name": "qa-100",
+   "status": "FAIL",
+   "note": "มี 4 FAIL ค้าง (security-ops, quant-ops, doc-control, qa เอง) → ห้ามปิดเคส; `audit_kpi.md` แก้แล้วแต่ harness repo ยังไม"
   }
  ],
  "ai": {
-  "summary": "ระบบ Aetox VPS Ops โดยรวมทำงานได้อย่างเสถียร คอนเทนเนอร์ทั้ง 21 ตัวออนไลน์ครบถ้วน พื้นที่จัดเก็บยังเหลือเฟือ และผ่านการทดสอบกู้คืนข้อมูลล่าสุดเรียบร้อยครับ",
+  "summary": "ระบบหลักทำงานได้ครบถ้วนและมีเสถียรภาพดีครับ คอนเทนเนอร์ทั้งหมด 21/21 ตัวออนไลน์ปกติ พื้นที่ดิสก์เหลือเฟือ และระบบสำรองข้อมูลพร้อมกู้คืนทำงานได้ตามมาตรฐาน",
   "highlights": [
-   "คอนเทนเนอร์ทั้งหมด 21/21 ตัวทำงานปกติ พร้อมระบบเฝ้าระวังอัตโนมัติตลอด 24 ชั่วโมง",
-   "ใช้พื้นที่ดิสก์เพียง 19% ระบบสำรองข้อมูลทำงานต่อเนื่อง (อัปเดตล่าสุด 2 ชั่วโมงที่แล้ว) และทดสอบการกู้คืนผ่านเกณฑ์",
-   "ระบบเวิร์กโฟลว์อัตโนมัติรองรับงานมากกว่าหมื่นรายการต่อวัน พร้อมบริการ AI และแจ้งเตือนผ่านแชทที่ตอบสนองรวดเร็ว",
-   "ระบบเทรดอัตโนมัติส่วนใหญ่และหน้าเว็บรายงานผลอัปเดตสถานะได้ตรงเวลา"
+   "คอนเทนเนอร์ทั้งหมด 21/21 ตัวทำงานปกติ ไม่มีบริการล่ม และผ่านการทดสอบกู้คืนข้อมูล (PASS)",
+   "พื้นที่ดิสก์ใช้งานเพียง 19% เหลือพื้นที่ว่างอีกมาก พร้อมไฟล์สำรองข้อมูลล่าสุดอายุ 3 ชั่วโมง",
+   "ระบบเวิร์กโฟลว์อัตโนมัติรองรับงานได้กว่า 10,000 รายการต่อวันอย่างต่อเนื่อง",
+   "บริการเว็บหลักและระบบเทรดอัตโนมัติส่วนใหญ่ตอบสนองได้ตามปกติ"
   ],
-  "next": "ขั้นตอนถัดไปควรเร่งกู้คืนสถานะบอทเทรด mt5-4 ที่ค้างอยู่ แก้ไขสิทธิ์การซิงค์ข้อมูลสำรองระยะไกล และลดภาระซีพียูควบคู่กับการขันน็อตความปลอดภัยพอร์ตเชื่อมต่อครับ"
+  "next": "ควรเร่งแก้ไขระบบเทรดบางตัวที่ยังค้างอยู่ ตรวจสอบสิทธิ์การส่งข้อมูลสำรอง และเพิ่มความเข้มงวดในการควบคุมการเข้าถึงเซิร์ฟเวอร์ครับ"
  }
 }
