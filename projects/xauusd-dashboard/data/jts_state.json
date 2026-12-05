@@ -5,7 +5,7 @@
   "side": "BUY",
   "trend": "UP",
   "bar_close_utc": "2026-12-04T21:45:00Z",
-  "bar_age_min": 166.2,
+  "bar_age_min": 226.2,
   "stale": true,
   "price": 3789.77,
   "entry": 3754.86,
@@ -26,5 +26,5 @@
     "sl": 0
   },
   "note": "entry/sl/tp are valid only while side is BUY or SELL; WAIT means no open JTS trade",
-  "updated_at": "2026-12-05T00:31:11Z"
+  "updated_at": "2026-12-05T01:31:09Z"
 }
