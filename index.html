@@ -245,5 +245,19 @@ setTimeout(()=>{const P=window.PROJECTS||[],G=(window.PROGRAMS||[]).filter(x=>!x
  });},0);
 })();
 </script>
+<!-- JK social bar -->
+<style>
+.jk-social{position:fixed;right:12px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;z-index:9999}
+.jk-social a{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;color:#fff;font:700 13px/1 system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 12px rgba(0,0,0,.35);transition:transform .15s}
+.jk-social a:hover{transform:scale(1.1)}
+.jk-social .jk-line{background:#06C755}
+.jk-social .jk-yt{background:#FF0000}
+.jk-social .jk-fb{background:#1877F2;font-size:28px}
+@media(max-width:600px){.jk-social{right:8px}.jk-social a{width:42px;height:42px}}
+</style>
+<nav class="jk-social" aria-label="ช่องทางติดต่อ">
+  <a class="jk-line" href="https://line.me/ti/g2/VL1wy9rTxlf5E--hs_7Wpd8m1kBNVtR64v24tQ" target="_blank" rel="noopener" aria-label="LINE">LINE</a>
+  <a class="jk-yt" href="https://www.youtube.com/@Jkpandora" target="_blank" rel="noopener" aria-label="YouTube"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></a>
+</nav>
 </body>
 </html>
