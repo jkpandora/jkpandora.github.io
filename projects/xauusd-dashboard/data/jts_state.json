@@ -4,10 +4,10 @@
   "timeframe": "M15",
   "side": "WAIT",
   "trend": "UP",
-  "bar_close_utc": "2026-12-08T03:00:00Z",
+  "bar_close_utc": "2026-12-08T04:00:00Z",
   "bar_age_min": 1.2,
   "stale": false,
-  "price": 3780.19,
+  "price": 3788.94,
   "entry": 3780.95,
   "sl": 3780.95,
   "tp1": 3792.71,
@@ -15,7 +15,7 @@
   "tp3": 3816.22,
   "remain": 0.0,
   "realized_r": 0.3,
-  "ema200": 3747.96,
+  "ema200": 3749.41,
   "events_this_bar": {
     "buy": 0,
     "sell": 0,
@@ -26,5 +26,5 @@
     "sl": 0
   },
   "note": "entry/sl/tp are valid only while side is BUY or SELL; WAIT means no open JTS trade",
-  "updated_at": "2026-12-08T03:01:11Z"
+  "updated_at": "2026-12-08T04:01:09Z"
 }
