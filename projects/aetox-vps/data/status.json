@@ -1,12 +1,12 @@
 {
- "updated_at": "2026-12-09T05:00:47+07:00",
+ "updated_at": "2026-12-09T05:30:44+07:00",
  "containers": {
   "running": 23,
   "total": 24
  },
  "restore_test": "PASS",
  "disk_pct": 23,
- "backup_age_h": 2,
+ "backup_age_h": 3,
  "issues": [],
  "departments": [
   {
@@ -968,16 +968,135 @@
    "name": "qa-100",
    "status": "FAIL",
    "note": "มี 3 FAIL ค้าง (backup-dr, quant-ops, doc-control) → ห้ามปิดเคส"
+  },
+  {
+   "no": 1,
+   "name": "Argon Core Analyst",
+   "status": "PASS",
+   "note": "scope จาก TEAM_AGENTS + SYSTEM_CONFIG, ไม่มีคำสั่งเสี่ยง"
+  },
+  {
+   "no": 2,
+   "name": "Chief Orchestrator",
+   "status": "PASS",
+   "note": "routing/priority ถูกแผนก"
+  },
+  {
+   "no": 3,
+   "name": "Context & Memory Architect",
+   "status": "PASS",
+   "note": "อ่าน TEAM_AGENTS/SYSTEM_CONFIG/jk-rules"
+  },
+  {
+   "no": 4,
+   "name": "Master QA & Spec Validator",
+   "status": "NEED_ACTION",
+   "note": "GitHub backup n8n-backup 403 (#17) ยังไม่คลี่คลาย"
+  },
+  {
+   "no": 5,
+   "name": "Linux VPS & SSH",
+   "status": "PASS",
+   "note": "uptime 3d, sshd active, ufw active"
+  },
+  {
+   "no": 6,
+   "name": "Docker & Coolify",
+   "status": "NEED_ACTION",
+   "note": "22 up, healthy ครบ; แต่ load ~2/core + n8n-old ค้าง"
+  },
+  {
+   "no": 7,
+   "name": "Database & Storage",
+   "status": "PASS",
+   "note": "integrity ok, disk ว่าง 76%; ขาด backup 1 วัน"
+  },
+  {
+   "no": 8,
+   "name": "Security & Credential",
+   "status": "PASS",
+   "note": "ufw active, fail2ban 2 jail, ไม่มี [hidden] รั่ว"
+  },
+  {
+   "no": 9,
+   "name": "n8n Workflow Master",
+   "status": "PASS",
+   "note": "healthz 200, restart 0"
+  },
+  {
+   "no": 10,
+   "name": "Webhook & Messaging",
+   "status": "PASS",
+   "note": "webhook 200, Telegram getMe ok"
+  },
+  {
+   "no": 11,
+   "name": "LLM & Prompt Routing",
+   "status": "PASS",
+   "note": "omniroute healthy"
+  },
+  {
+   "no": 12,
+   "name": "Error Recovery & Watchdog",
+   "status": "NEED_ACTION",
+   "note": "รันทุก 1 นาที แต่ issues=1 ค้าง (n8n-old); auto-heal = dry"
+  },
+  {
+   "no": 13,
+   "name": "SMC & Market Structure",
+   "status": "PASS",
+   "note": "ไม่แก้กลยุทธ์ (read-only)"
+  },
+  {
+   "no": 14,
+   "name": "MQL5/Pine Developer",
+   "status": "PASS",
+   "note": "EA ไม่ถูกแตะ"
+  },
+  {
+   "no": 15,
+   "name": "Market Data & Signal",
+   "status": "PASS",
+   "note": "MT5 ทั้งหมด up, xauusd endpoints listen"
+  },
+  {
+   "no": 16,
+   "name": "Risk & Execution Auditor",
+   "status": "PASS",
+   "note": "MT5 restart 0, ไม่มี intervention"
+  },
+  {
+   "no": 17,
+   "name": "Git & GitHub Backup",
+   "status": "FAIL",
+   "note": "n8n-backup push 403 (Write access not granted)"
+  },
+  {
+   "no": 18,
+   "name": "Open Notebook & Knowledge",
+   "status": "PASS",
+   "note": "SurrealDB dump รายวัน ok"
+  },
+  {
+   "no": 19,
+   "name": "Script & Tooling",
+   "status": "PASS",
+   "note": "backup_n8n_sqlite/backup_surreal/watchdog มีครบ executable"
+  },
+  {
+   "no": 20,
+   "name": "Dashboard & Reporting",
+   "status": "PASS",
+   "note": "รายงานนี้"
   }
  ],
  "ai": {
-  "summary": "ระบบ Aetox VPS Ops โดยรวมทำงานได้อย่างเสถียร คอนเทนเนอร์หลักพร้อมใช้งานเกือบครบ พื้นที่ดิสก์เหลือเฟือ และผ่านการทดสอบกู้คืนข้อมูลเรียบร้อยแล้ว",
+  "summary": "ระบบ Aetox VPS Ops โดยรวมทำงานได้ราบรื่นและมีเสถียรภาพดี คอนเทนเนอร์หลักออนไลน์เกือบครบทุกตัว (23/24) และใช้พื้นที่ดิสก์ไปเพียง 23% เท่านั้น",
   "highlights": [
-   "คอนเทนเนอร์ทำงานปกติ 23 จาก 24 ตัว (หยุดทำงานเฉพาะตัวเก่า) พร้อมผลทดสอบกู้คืนระบบผ่านเกณฑ์",
-   "ข้อมูลสำรองล่าสุดอัปเดตเมื่อ 2 ชั่วโมงที่ผ่านมา และใช้พื้นที่ดิสก์เพียง 23%",
-   "ระบบความปลอดภัยและการเฝ้าระวังทำงานต่อเนื่อง ช่วยจำกัดการเข้าถึงพอร์ตสำคัญและติดตามสถานะได้สม่ำเสมอ",
-   "ระบบเวิร์กโฟลว์อัตโนมัติและหน้าเว็บรายงานผลตอบสนองได้รวดเร็วตามปกติ"
+   "บริการหลักทั้งหมด ทั้งระบบเวิร์กโฟลว์อัตโนมัติ, Webhook, การแจ้งเตือน, AI Routing และ MT5 ออนไลน์พร้อมใช้งานครบถ้วน",
+   "การทดสอบกู้คืนข้อมูล (Restore) ผ่านเกณฑ์เรียบร้อย ฐานข้อมูลสมบูรณ์ และมีข้อมูลสำรองอัปเดตล่าสุดเมื่อ 3 ชั่วโมงที่ผ่านมา",
+   "ระบบรักษาความปลอดภัยทำงานครบถ้วนทั้งไฟร์วอลล์และระบบป้องกันการบุกรุก โดยไม่พบความผิดปกติหรือข้อมูลรั่วไหล"
   ],
-  "next": "ขั้นตอนต่อไปควรแก้ไขสิทธิ์การซิงค์ข้อมูลสำรองระยะไกล ปรับเวลาแบ็กอัปไม่ให้ชนกับรอบรีบูต และตรวจสอบบอทเทรดที่ยังติดปัญหาให้กลับมาทำงานครบถ้วน"
+  "next": "ควรแก้ไขสิทธิ์การอัปโหลดข้อมูลสำรองขึ้น GitHub ที่ยังติดขัด และจัดการคอนเทนเนอร์เก่าที่หยุดทำงานอยู่เพื่อลดภาระของเซิร์ฟเวอร์"
  }
 }
