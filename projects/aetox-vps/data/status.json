@@ -1,12 +1,12 @@
 {
- "updated_at": "2026-12-10T05:00:51+07:00",
+ "updated_at": "2026-12-10T05:30:56+07:00",
  "containers": {
   "running": 23,
   "total": 24
  },
  "restore_test": "PASS",
  "disk_pct": 25,
- "backup_age_h": 2,
+ "backup_age_h": 3,
  "issues": [],
  "departments": [
   {
@@ -1088,16 +1088,135 @@
    "name": "Dashboard & Reporting",
    "status": "PASS",
    "note": "รายงานนี้"
+  },
+  {
+   "no": 1,
+   "name": "receptionist",
+   "status": "NEED_ACTION",
+   "note": "PASS"
+  },
+  {
+   "no": 2,
+   "name": "assistant",
+   "status": "NEED_ACTION",
+   "note": "PASS"
+  },
+  {
+   "no": 3,
+   "name": "head-manager",
+   "status": "NEED_ACTION",
+   "note": "PASS"
+  },
+  {
+   "no": 4,
+   "name": "executive",
+   "status": "NEED_ACTION",
+   "note": "NEED_ACTION"
+  },
+  {
+   "no": 5,
+   "name": "hr-manager",
+   "status": "NEED_ACTION",
+   "note": "NEED_ACTION"
+  },
+  {
+   "no": 6,
+   "name": "internal-audit",
+   "status": "NEED_ACTION",
+   "note": "PASS"
+  },
+  {
+   "no": 7,
+   "name": "server-infra",
+   "status": "NEED_ACTION",
+   "note": "NEED_ACTION"
+  },
+  {
+   "no": 8,
+   "name": "sys-admin",
+   "status": "FAIL",
+   "note": "PASS"
+  },
+  {
+   "no": 9,
+   "name": "maintenance",
+   "status": "NEED_ACTION",
+   "note": "NEED_ACTION"
+  },
+  {
+   "no": 10,
+   "name": "dba-admin",
+   "status": "NEED_ACTION",
+   "note": "NEED_ACTION"
+  },
+  {
+   "no": 11,
+   "name": "backup-dr",
+   "status": "NEED_ACTION",
+   "note": "FAIL"
+  },
+  {
+   "no": 12,
+   "name": "security-ops",
+   "status": "NEED_ACTION",
+   "note": "PASS"
+  },
+  {
+   "no": 13,
+   "name": "cleaner-cat",
+   "status": "NEED_ACTION",
+   "note": "NEED_ACTION"
+  },
+  {
+   "no": 14,
+   "name": "operations",
+   "status": "NEED_ACTION",
+   "note": "PASS"
+  },
+  {
+   "no": 15,
+   "name": "watchdog",
+   "status": "NEED_ACTION",
+   "note": "NEED_ACTION"
+  },
+  {
+   "no": 16,
+   "name": "quant-ops",
+   "status": "NEED_ACTION",
+   "note": "FAIL"
+  },
+  {
+   "no": 17,
+   "name": "deepresearch",
+   "status": "NEED_ACTION",
+   "note": "PASS"
+  },
+  {
+   "no": 18,
+   "name": "doc-control",
+   "status": "NEED_ACTION",
+   "note": "NEED_ACTION"
+  },
+  {
+   "no": 19,
+   "name": "accounting",
+   "status": "NEED_ACTION",
+   "note": "NEED_ACTION"
+  },
+  {
+   "no": 20,
+   "name": "qa-100",
+   "status": "FAIL",
+   "note": "NEED_ACTION"
   }
  ],
  "ai": {
-  "summary": "ระบบ Aetox VPS Ops ภาพรวมทำงานได้ราบรื่น คอนเทนเนอร์พร้อมใช้งาน 23 จาก 24 ตัว และผ่านการทดสอบกู้คืนข้อมูลเรียบร้อยแล้ว พื้นที่ดิสก์ใช้ไปเพียง 25% พร้อมข้อมูลสำรองล่าสุดที่อัปเดตเมื่อ 2 ชั่วโมงก่อนครับ",
+  "summary": "ระบบ Aetox VPS Ops โดยรวมทำงานได้ราบรื่น คอนเทนเนอร์หลักออนไลน์ 23 จาก 24 ตัว พื้นที่ดิสก์ใช้ไปเพียง 25% และระบบสำรองข้อมูลพร้อมใช้งานครับ",
   "highlights": [
-   "บริการหลักอย่าง n8n, Webhook, ระบบข้อความ และ MT5 ออนไลน์ทำงานได้ตามปกติ",
-   "ฐานข้อมูลมีความสมบูรณ์ดีและมีระบบสำรองข้อมูลรายวันทำงานอัตโนมัติ",
-   "ระบบความปลอดภัย Firewall และตัวเฝ้าระวังทำงานต่อเนื่องทุกนาที",
-   "มีพื้นที่จัดเก็บข้อมูลคงเหลือถึง 75% รองรับการทำงานได้อีกมาก"
+   "ทดสอบการกู้คืนระบบ (Restore) ผ่านเกณฑ์ และมีไฟล์สำรองข้อมูลล่าสุดอัปเดตเมื่อ 3 ชั่วโมงที่ผ่านมา",
+   "ระบบเวิร์กโฟลว์ เว็บฮุก การเชื่อมต่อฐานข้อมูล และช่องทางแจ้งเตือนหลักตอบสนองได้ตามปกติ",
+   "มาตรการความปลอดภัยและระบบเฝ้าระวังทำงานต่อเนื่อง โดยไม่พบปัญหาการใช้งานเร่งด่วนในภาพรวม"
   ],
-  "next": "ขั้นตอนถัดไปควรแก้ไขสิทธิ์การซิงค์ข้อมูลสำรองขึ้น GitHub ที่ติดขัด 403 และจัดการคอนเทนเนอร์เก่าที่ค้างอยู่พร้อมเฝ้าดูโหลดซีพียูให้สมดุลยิ่งขึ้นครับ"
+  "next": "ควรตรวจสอบคอนเทนเนอร์เก่าที่หยุดทำงานอยู่ พร้อมแก้ไขสิทธิ์การซิงค์ข้อมูลสำรองและการแจ้งเตือนด้านคุณภาพระบบบางส่วนที่ยังค้างอยู่ให้ครบถ้วนครับ"
  }
 }
