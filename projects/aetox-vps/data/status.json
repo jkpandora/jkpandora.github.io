@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-09T22:32:13+07:00",
+ "updated_at": "2026-12-09T23:00:44+07:00",
  "containers": {
   "running": 23,
   "total": 24
@@ -1091,7 +1091,7 @@
   }
  ],
  "ai": {
-  "summary": "AI ไม่ตอบในรอบนี้ (TimeoutError)",
+  "summary": "AI ไม่ตอบในรอบนี้ (HTTPError)",
   "highlights": [],
   "next": ""
  }
