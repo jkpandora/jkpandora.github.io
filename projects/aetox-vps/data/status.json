@@ -1,12 +1,12 @@
 {
- "updated_at": "2026-12-10T01:00:44+07:00",
+ "updated_at": "2026-12-10T01:32:16+07:00",
  "containers": {
   "running": 23,
   "total": 24
  },
  "restore_test": "PASS",
  "disk_pct": 25,
- "backup_age_h": 22,
+ "backup_age_h": 23,
  "issues": [],
  "departments": [
   {
@@ -1091,7 +1091,7 @@
   }
  ],
  "ai": {
-  "summary": "AI ไม่ตอบในรอบนี้ (HTTPError)",
+  "summary": "AI ไม่ตอบในรอบนี้ (TimeoutError)",
   "highlights": [],
   "next": ""
  }
