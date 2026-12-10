@@ -1,12 +1,12 @@
 {
- "updated_at": "2026-12-11T05:00:51+07:00",
+ "updated_at": "2026-12-11T05:30:44+07:00",
  "containers": {
   "running": 23,
   "total": 23
  },
  "restore_test": "PASS",
  "disk_pct": 28,
- "backup_age_h": 2,
+ "backup_age_h": 3,
  "issues": [],
  "departments": [
   {
@@ -1208,16 +1208,136 @@
    "name": "qa-100",
    "status": "FAIL",
    "note": "NEED_ACTION"
+  },
+  {
+   "no": 1,
+   "name": "receptionist",
+   "status": "NEED_ACTION",
+   "note": "PASS"
+  },
+  {
+   "no": 2,
+   "name": "assistant",
+   "status": "NEED_ACTION",
+   "note": "PASS"
+  },
+  {
+   "no": 3,
+   "name": "head-manager",
+   "status": "NEED_ACTION",
+   "note": "PASS"
+  },
+  {
+   "no": 4,
+   "name": "executive",
+   "status": "NEED_ACTION",
+   "note": "NEED_ACTION"
+  },
+  {
+   "no": 5,
+   "name": "hr-manager",
+   "status": "NEED_ACTION",
+   "note": "NEED_ACTION"
+  },
+  {
+   "no": 6,
+   "name": "internal-audit",
+   "status": "NEED_ACTION",
+   "note": "PASS"
+  },
+  {
+   "no": 7,
+   "name": "server-infra",
+   "status": "NEED_ACTION",
+   "note": "NEED_ACTION"
+  },
+  {
+   "no": 8,
+   "name": "sys-admin",
+   "status": "NEED_ACTION",
+   "note": "PASS"
+  },
+  {
+   "no": 9,
+   "name": "maintenance",
+   "status": "NEED_ACTION",
+   "note": "NEED_ACTION"
+  },
+  {
+   "no": 10,
+   "name": "dba-admin",
+   "status": "NEED_ACTION",
+   "note": "NEED_ACTION"
+  },
+  {
+   "no": 11,
+   "name": "backup-dr",
+   "status": "NEED_ACTION",
+   "note": "FAIL"
+  },
+  {
+   "no": 12,
+   "name": "security-ops",
+   "status": "FAIL",
+   "note": "PASS"
+  },
+  {
+   "no": 13,
+   "name": "cleaner-cat",
+   "status": "NEED_ACTION",
+   "note": "NEED_ACTION"
+  },
+  {
+   "no": 14,
+   "name": "operations",
+   "status": "NEED_ACTION",
+   "note": "PASS"
+  },
+  {
+   "no": 15,
+   "name": "watchdog",
+   "status": "NEED_ACTION",
+   "note": "PASS"
+  },
+  {
+   "no": 16,
+   "name": "quant-ops",
+   "status": "NEED_ACTION",
+   "note": "FAIL"
+  },
+  {
+   "no": 17,
+   "name": "deepresearch",
+   "status": "NEED_ACTION",
+   "note": "PASS"
+  },
+  {
+   "no": 18,
+   "name": "doc-control",
+   "status": "NEED_ACTION",
+   "note": "NEED_ACTION"
+  },
+  {
+   "no": 19,
+   "name": "accounting",
+   "status": "NEED_ACTION",
+   "note": "NEED_ACTION"
+  },
+  {
+   "no": 20,
+   "name": "qa-100",
+   "status": "FAIL",
+   "note": "NEED_ACTION"
   }
  ],
  "ai": {
-  "summary": "ระบบ Aetox VPS Ops ออนไลน์ครบ 23/23 คอนเทนเนอร์ ไม่มีบริการล่ม และใช้พื้นที่ดิสก์เพียง 28% การสำรองข้อมูลล่าสุดและการทดสอบกู้คืนผ่านเกณฑ์เรียบร้อยดีครับ",
+  "summary": "ระบบ Aetox VPS Ops ภาพรวมพร้อมใช้งานเต็มรูปแบบ คอนเทนเนอร์ทั้งหมด 23/23 ตัวออนไลน์ปกติ และสำรองข้อมูลล่าสุดเมื่อ 3 ชั่วโมงที่ผ่านมาครับ",
   "highlights": [
-   "คอนเทนเนอร์ทั้ง 23 รายการทำงานปกติ (23/23) และไม่มีรายการขัดข้อง",
-   "ระบบสำรองข้อมูลอัปเดตล่าสุดเมื่อ 2 ชั่วโมงก่อน พร้อมผลทดสอบกู้คืนระดับ PASS",
-   "ระบบรักษาความปลอดภัย เฝ้าระวังอัตโนมัติ และฐานข้อมูลหลักทำงานต่อเนื่อง",
-   "บริการเว็บฮุก เวิร์กโฟลว์อัตโนมัติ และระบบแจ้งเตือนตอบสนองปกติ"
+   "บริการหลักทั้งหมด 23/23 คอนเทนเนอร์ทำงานต่อเนื่อง ไม่มีรายการล่ม",
+   "ระบบสำรองข้อมูลและการทดสอบกู้คืน (Restore) ผ่านเกณฑ์ปกติ",
+   "พื้นที่จัดเก็บข้อมูลเหลือเฟือ ใช้ไปเพียง 28% ของความจุทั้งหมด",
+   "ระบบเฝ้าระวังอัตโนมัติและความปลอดภัยพื้นฐานทำงานครบถ้วน"
   ],
-  "next": "ขั้นตอนถัดไปควรทยอยเคลียร์รายการค้างจากผลประเมิน KPI เช่น สิทธิ์ซิงค์ข้อมูลสำรองภายนอก การจัดการโหลดระบบ และตรวจเช็กสถานะบอทเทรดให้พร้อมใช้งาน 100% ครับ"
+  "next": "ขั้นตอนถัดไปควรแก้ไขสิทธิ์การซิงก์ข้อมูลสำรอง ตรวจสอบเทอร์มินัลเทรดที่ค้าง และปรับจูนฐานข้อมูลเพื่อลดภาระโหลดของเซิร์ฟเวอร์ครับ"
  }
 }
