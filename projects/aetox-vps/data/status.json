@@ -1,14 +1,134 @@
 {
- "updated_at": "2026-12-13T05:00:53+07:00",
+ "updated_at": "2026-12-13T05:30:48+07:00",
  "containers": {
   "running": 23,
   "total": 23
  },
  "restore_test": "PASS",
  "disk_pct": 28,
- "backup_age_h": 2,
+ "backup_age_h": 3,
  "issues": [],
  "departments": [
+  {
+   "no": 1,
+   "name": "Argon Core Analyst",
+   "status": "NEED_ACTION",
+   "note": "PASS"
+  },
+  {
+   "no": 2,
+   "name": "Chief Orchestrator",
+   "status": "NEED_ACTION",
+   "note": "PASS"
+  },
+  {
+   "no": 3,
+   "name": "Context & Memory Architect",
+   "status": "NEED_ACTION",
+   "note": "PASS"
+  },
+  {
+   "no": 4,
+   "name": "Master QA & Spec Validator",
+   "status": "NEED_ACTION",
+   "note": "NEED_ACTION"
+  },
+  {
+   "no": 5,
+   "name": "Linux VPS & SSH Commander",
+   "status": "NEED_ACTION",
+   "note": "NEED_ACTION"
+  },
+  {
+   "no": 6,
+   "name": "Docker & Coolify Architect",
+   "status": "NEED_ACTION",
+   "note": "NEED_ACTION"
+  },
+  {
+   "no": 7,
+   "name": "Database & Storage Admin",
+   "status": "FAIL",
+   "note": "NEED_ACTION"
+  },
+  {
+   "no": 8,
+   "name": "Security & Credential Guardian",
+   "status": "FAIL",
+   "note": "PASS"
+  },
+  {
+   "no": 9,
+   "name": "n8n Workflow Master",
+   "status": "FAIL",
+   "note": "`N8N_RUNNERS_MODE=internal-childprocess-childprocess` (ค่าผิด, รับเฉพาะ internal\\"
+  },
+  {
+   "no": 10,
+   "name": "Webhook & Messaging Specialist",
+   "status": "NEED_ACTION",
+   "note": "PASS"
+  },
+  {
+   "no": 11,
+   "name": "LLM & Prompt Routing Engineer",
+   "status": "NEED_ACTION",
+   "note": "PASS"
+  },
+  {
+   "no": 12,
+   "name": "Error Recovery & Watchdog",
+   "status": "NEED_ACTION",
+   "note": "PASS"
+  },
+  {
+   "no": 13,
+   "name": "SMC & Market Structure Strategist",
+   "status": "NEED_ACTION",
+   "note": "PASS"
+  },
+  {
+   "no": 14,
+   "name": "MQL5/Pine Script Developer",
+   "status": "NEED_ACTION",
+   "note": "**FAIL**"
+  },
+  {
+   "no": 15,
+   "name": "Market Data & Signal Pipeline",
+   "status": "NEED_ACTION",
+   "note": "NEED_ACTION"
+  },
+  {
+   "no": 16,
+   "name": "Risk & Execution Auditor",
+   "status": "NEED_ACTION",
+   "note": "NEED_ACTION"
+  },
+  {
+   "no": 17,
+   "name": "Git & GitHub Backup Automator",
+   "status": "NEED_ACTION",
+   "note": "**FAIL**"
+  },
+  {
+   "no": 18,
+   "name": "Open Notebook & Knowledge Curator",
+   "status": "NEED_ACTION",
+   "note": "NEED_ACTION"
+  },
+  {
+   "no": 19,
+   "name": "Script & Tooling Developer",
+   "status": "NEED_ACTION",
+   "note": "NEED_ACTION"
+  },
+  {
+   "no": 20,
+   "name": "Dashboard & Reporting Specialist",
+   "status": "FAIL",
+   "note": "NEED_ACTION"
+  },
   {
    "no": 1,
    "name": "receptionist",
@@ -1331,13 +1451,13 @@
   }
  ],
  "ai": {
-  "summary": "ภาพรวมระบบ Aetox VPS Ops วันนี้ทำงานได้เสถียรดีครับ คอนเทนเนอร์ทั้ง 23 ตัวออนไลน์ครบสมบูรณ์ ไม่มีบริการล่ม และระบบสำรองข้อมูลพร้อมใช้งานเต็มที่",
+  "summary": "ระบบหลักทำงานได้ครบถ้วนทั้ง 23/23 คอนเทนเนอร์ ไม่มีบริการหยุดชะงัก พร้อมระบบสำรองข้อมูลและการกู้คืนที่ผ่านเกณฑ์ปกติ แต่ยังมีรายการ KPI บางส่วนที่รอการปรับปรุงเพิ่มเติมครับ",
   "highlights": [
-   "คอนเทนเนอร์ทำงานครบ 23/23 รายการ จุดเชื่อมต่อและบริการหลักตอบสนองปกติ",
-   "พื้นที่ดิสก์ใช้งานไปเพียง 28% เหลือพื้นที่ว่างอีกมากสำหรับรองรับงานต่อเนื่อง",
-   "ข้อมูลสำรองล่าสุดอัปเดตเมื่อ 2 ชั่วโมงก่อน และผ่านการทดสอบกู้คืนระบบ (Restore) เรียบร้อย",
-   "ฐานข้อมูลมีความสมบูรณ์ดี รวมถึงระบบเฝ้าระวังและตารางงานอัตโนมัติทำงานตรงเวลา"
+   "บริการทั้งหมด 23/23 คอนเทนเนอร์ออนไลน์ปกติและไม่พบปัญหาขัดข้องเร่งด่วน",
+   "การใช้พื้นที่ดิสก์อยู่ที่ 28% เหลือพื้นที่ว่างรองรับการทำงานอีกมาก",
+   "การสำรองข้อมูลล่าสุดทำไปเมื่อ 3 ชั่วโมงก่อน และทดสอบการกู้คืนผ่านเรียบร้อย",
+   "ระบบเฝ้าระวังและงานอัตโนมัติยังคงตรวจเช็กสถานะการทำงานอย่างต่อเนื่อง"
   ],
-  "next": "ขั้นตอนถัดไปแนะนำให้แก้ไขสิทธิ์การส่งข้อมูลสำรองขึ้น GitHub ตรวจสอบหน้าต่าง EA ที่ค้างอยู่ และดูแลโหลดของเซิร์ฟเวอร์ให้ลดลงครับ"
+  "next": "ควรเร่งแก้ไขรายการ KPI ที่ยังค้างอยู่ เช่น ระบบเชื่อมต่อสำรองข้อมูล งานอัตโนมัติที่ติดขัด และการปรับจูนประสิทธิภาพให้สมบูรณ์ครับ"
  }
 }
