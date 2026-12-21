@@ -2,20 +2,20 @@
   "source": "JTS",
   "symbol": "GOLD#",
   "timeframe": "M15",
-  "side": "SELL",
+  "side": "WAIT",
   "trend": "DOWN",
-  "bar_close_utc": "2026-12-21T12:45:00Z",
+  "bar_close_utc": "2026-12-21T13:15:00Z",
   "bar_age_min": 1.2,
   "stale": false,
-  "price": 3636.04,
+  "price": 3646.25,
   "entry": 3638.52,
   "sl": 3646.54,
   "tp1": 3630.5,
   "tp2": 3622.48,
   "tp3": 3614.46,
-  "remain": 1.0,
-  "realized_r": 0.0,
-  "ema200": 3662.23,
+  "remain": 0.0,
+  "realized_r": -1.0,
+  "ema200": 3661.83,
   "events_this_bar": {
     "buy": 0,
     "sell": 0,
@@ -23,8 +23,8 @@
     "tp1": 0,
     "tp2": 0,
     "tp3": 0,
-    "sl": 0
+    "sl": 1
   },
   "note": "entry/sl/tp are valid only while side is BUY or SELL; WAIT means no open JTS trade",
-  "updated_at": "2026-12-21T12:46:09Z"
+  "updated_at": "2026-12-21T13:16:09Z"
 }
