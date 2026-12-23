@@ -1,5 +1,12 @@
 [
  {
+  "t": "2026-12-23T08:18+07:00",
+  "mode": "daily",
+  "containers": "23/23",
+  "issues": 0,
+  "summary": "AI ไม่ตอบในรอบนี้ (HTTPError)"
+ },
+ {
   "t": "2026-12-23T08:00+07:00",
   "mode": "live",
   "containers": "23/23",
@@ -197,13 +204,6 @@
  },
  {
   "t": "2026-12-22T18:00+07:00",
-  "mode": "live",
-  "containers": "23/23",
-  "issues": 0,
-  "summary": "AI ไม่ตอบในรอบนี้ (HTTPError)"
- },
- {
-  "t": "2026-12-22T17:30+07:00",
   "mode": "live",
   "containers": "23/23",
   "issues": 0,
