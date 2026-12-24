@@ -1,11 +1,11 @@
 {
- "updated_at": "2026-12-24T18:30:51+07:00",
+ "updated_at": "2026-12-24T19:00:44+07:00",
  "containers": {
   "running": 23,
   "total": 23
  },
  "restore_test": "PASS",
- "disk_pct": 36,
+ "disk_pct": 35,
  "backup_age_h": 16,
  "issues": [],
  "departments": [
