@@ -1,5 +1,12 @@
 [
  {
+  "t": "2026-12-26T05:30+07:00",
+  "mode": "live",
+  "containers": "23/23",
+  "issues": 0,
+  "summary": "ระบบหลักทำงานได้ครบ containers 23/23, restore PASS, ดิสก์ใช้ 39% และ backup ล่าสุด 3 ชม. แต่ KPI หลายรายการยังต้องแก้ เช่น EA ค้าง dialog, GitHub backup 403 และ n8n FK/pruning"
+ },
+ {
   "t": "2026-12-26T05:00+07:00",
   "mode": "live",
   "containers": "23/23",
