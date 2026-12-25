@@ -1,12 +1,12 @@
 {
- "updated_at": "2026-12-25T12:00:40+07:00",
+ "updated_at": "2026-12-25T12:30:28+07:00",
  "containers": {
   "running": 23,
   "total": 23
  },
  "restore_test": "PASS",
  "disk_pct": 36,
- "backup_age_h": 9,
+ "backup_age_h": 10,
  "issues": [],
  "departments": [
   {
@@ -2891,8 +2891,13 @@
   }
  ],
  "ai": {
-  "summary": "AI ไม่ตอบในรอบนี้ (HTTPError)",
-  "highlights": [],
-  "next": ""
+  "summary": "ระบบโดยรวมทำงานปกติ: container ครบ 23/23 ไม่มีตัวล่ม, restore ผ่าน, พื้นที่ดิสก์ใช้ 36% และ backup ล่าสุด 10 ชม. แต่ KPI หลายแผนกยังมี NEED_ACTION/FAIL โดยเฉพาะ backup/DR, EA ที่ค้าง และสิทธิ์ backup ขึ้น GitHub",
+  "highlights": [
+   "Container 23/23 พร้อมใช้งาน ไม่มี down และ restore test ผ่าน",
+   "Disk ใช้ 36% และ backup ล่าสุดอายุ 10 ชม. อยู่ในเกณฑ์ติดตามได้",
+   "ระบบตรวจประจำวันและ watchdog ทำงานต่อเนื่อง บริการหลักส่วนใหญ่ตอบสนองปกติ",
+   "ยังมีจุดต้องแก้: backup/DR ยัง FAIL, EA หนึ่งตัวค้าง dialog, สิทธิ์อัปโหลด backup ถูกปฏิเสธ และมีช่อง security hardening ค้างอยู่"
+  ],
+  "next": "ควรสั่งปิดงานเร่งด่วน 3 ข้อ: กู้ EA ที่ค้าง, แก้สิทธิ์ backup ขึ้น GitHub, และปิดช่อง security พร้อมเพิ่มแจ้งเตือน backup/EA อัตโนมัติ"
  }
 }
