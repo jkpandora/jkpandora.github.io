@@ -1,12 +1,12 @@
 {
- "updated_at": "2026-12-26T05:00:27+07:00",
+ "updated_at": "2026-12-26T05:30:25+07:00",
  "containers": {
   "running": 23,
   "total": 23
  },
  "restore_test": "PASS",
  "disk_pct": 39,
- "backup_age_h": 2,
+ "backup_age_h": 3,
  "issues": [],
  "departments": [
   {
@@ -2888,16 +2888,136 @@
    "name": "qa-100",
    "status": "FAIL",
    "note": "NEED_ACTION"
+  },
+  {
+   "no": 1,
+   "name": "receptionist",
+   "status": "NEED_ACTION",
+   "note": "PASS"
+  },
+  {
+   "no": 2,
+   "name": "assistant",
+   "status": "NEED_ACTION",
+   "note": "PASS"
+  },
+  {
+   "no": 3,
+   "name": "head-manager",
+   "status": "NEED_ACTION",
+   "note": "PASS"
+  },
+  {
+   "no": 4,
+   "name": "executive",
+   "status": "NEED_ACTION",
+   "note": "NEED_ACTION"
+  },
+  {
+   "no": 5,
+   "name": "Linux VPS & SSH",
+   "status": "NEED_ACTION",
+   "note": "NEED_ACTION"
+  },
+  {
+   "no": 6,
+   "name": "Docker & Coolify",
+   "status": "NEED_ACTION",
+   "note": "PASS"
+  },
+  {
+   "no": 7,
+   "name": "Database & Storage",
+   "status": "FAIL",
+   "note": "NEED_ACTION"
+  },
+  {
+   "no": 8,
+   "name": "Security & Credential",
+   "status": "FAIL",
+   "note": "NEED_ACTION"
+  },
+  {
+   "no": 9,
+   "name": "n8n Workflow Master",
+   "status": "NEED_ACTION",
+   "note": "NEED_ACTION"
+  },
+  {
+   "no": 10,
+   "name": "Webhook & Messaging",
+   "status": "NEED_ACTION",
+   "note": "NEED_ACTION"
+  },
+  {
+   "no": 11,
+   "name": "LLM & Prompt Routing",
+   "status": "NEED_ACTION",
+   "note": "PASS"
+  },
+  {
+   "no": 12,
+   "name": "Watchdog",
+   "status": "NEED_ACTION",
+   "note": "NEED_ACTION"
+  },
+  {
+   "no": 13,
+   "name": "SMC & Market Structure",
+   "status": "NEED_ACTION",
+   "note": "NEED_ACTION"
+  },
+  {
+   "no": 14,
+   "name": "MQL5/Pine Developer",
+   "status": "NEED_ACTION",
+   "note": "FAIL"
+  },
+  {
+   "no": 15,
+   "name": "Market Data & Signal Pipeline",
+   "status": "NEED_ACTION",
+   "note": "NEED_ACTION"
+  },
+  {
+   "no": 16,
+   "name": "Risk & Execution Auditor",
+   "status": "NEED_ACTION",
+   "note": "NEED_ACTION"
+  },
+  {
+   "no": 17,
+   "name": "Git & GitHub Backup",
+   "status": "NEED_ACTION",
+   "note": "PASS"
+  },
+  {
+   "no": 18,
+   "name": "Open Notebook & Knowledge",
+   "status": "PASS",
+   "note": "NEED_ACTION"
+  },
+  {
+   "no": 19,
+   "name": "Script & Tooling",
+   "status": "FAIL",
+   "note": "NEED_ACTION"
+  },
+  {
+   "no": 20,
+   "name": "Dashboard & Reporting",
+   "status": "PASS",
+   "note": "FAIL"
   }
  ],
  "ai": {
-  "summary": "ระบบโดยรวมยังแข็งแรงดีครับ คอนเทนเนอร์ออนไลน์ครบ 23/23 ไม่มีตัวล่ม และการทดสอบกู้คืนข้อมูลผ่านเกณฑ์ แต่ยังมีบางงานที่ต้องตามแก้ เช่น สิทธิ์การสำรองข้อมูลขึ้นคลาวด์โค้ด และไดอะล็อกค้างของเทอร์มินัลเทรด 1 ตัว",
+  "summary": "ระบบหลักทำงานได้ครบ containers 23/23, restore PASS, ดิสก์ใช้ 39% และ backup ล่าสุด 3 ชม. แต่ KPI หลายรายการยังต้องแก้ เช่น EA ค้าง dialog, GitHub backup 403 และ n8n FK/pruning",
   "highlights": [
-   "คอนเทนเนอร์ทำงานครบ 23/23 ไม่มีตัวล่ม ดิสก์ใช้เพียง 39% และข้อมูลสำรองล่าสุดอายุแค่ 2 ชั่วโมง ถือว่าสดใหม่มาก",
-   "ทดสอบกู้คืนข้อมูล (restore test) ผ่านผล PASS ยืนยันว่ากู้ระบบกลับมาได้จริงเมื่อเกิดเหตุ",
-   "ทีม AI ตรวจสุขภาพระบบครบทั้ง 20 แผนกอัตโนมัติทุกวัน พร้อมสรุปผลและจัดลำดับความสำคัญของงานได้เอง",
-   "จุดที่ต้องติดตาม: สิทธิ์การอัปโหลดสำรองข้อมูลขึ้นรีโมท, ไดอะล็อกค้างของเทอร์มินัลเทรด 1 ตัว และข้อผิดพลาดตอนล้างข้อมูลเก่าในฐานข้อมูล"
+   "Container ขึ้นครบ 23/23 ไม่มีตัวล่ม",
+   "Restore test ผ่าน (PASS)",
+   "พื้นที่ดิสก์ใช้ 39% อยู่ในเกณฑ์ และ backup ล่าสุดอายุ 3 ชม.",
+   "ไม่มี issue ระดับระบบในภาพรวม"
   ],
-  "next": "มอบหมายให้ทีมเทคนิคแก้สิทธิ์การสำรองข้อมูลและเคลียร์ไดอะล็อกค้างของเทอร์มินัลเทรดก่อนรอบตรวจถัดไป"
+  "next": "ควรเคลียร์ EA ค้าง dialog และสิทธิ์ GitHub backup ก่อน แล้วแก้ FK/pruning กับ runners mode พร้อมเพิ่มการตรวจ backup freshness/disk/EA dialog ใน watchdog"
  }
 }
