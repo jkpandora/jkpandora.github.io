@@ -1,5 +1,12 @@
 [
  {
+  "t": "2026-12-26T20:00+07:00",
+  "mode": "live",
+  "containers": "22/23",
+  "issues": 0,
+  "summary": "ระบบโดยรวมยังทำงานหลักได้ แต่มีคอนเทนเนอร์หยุดทำงาน 1 ตัว และมีหลายแผนกที่ต้องติดตามงาน KPI เพิ่มเติม"
+ },
+ {
   "t": "2026-12-26T19:30+07:00",
   "mode": "live",
   "containers": "22/23",
@@ -201,12 +208,5 @@
   "containers": "23/23",
   "issues": 0,
   "summary": "ระบบ Aetox VPS Ops ภาพรวมหลักยังทำงานปกติ: คอนเทนเนอร์ครบ 23/23, restore ผ่าน, backup ล่าสุด 3 ชม. และดิสก์ใช้ 39% แต่ยังมี KPI หลายแผนกที่ต้องติดตามแก้ไข โดยเฉพาะ backup/GitHub, EA บางตัวค้าง, DB pruning และ watchdog ที่ยังไม่ครอบคลุม backup/disk"
- },
- {
-  "t": "2026-12-26T05:30+07:00",
-  "mode": "live",
-  "containers": "23/23",
-  "issues": 0,
-  "summary": "ระบบหลักทำงานได้ครบ containers 23/23, restore PASS, ดิสก์ใช้ 39% และ backup ล่าสุด 3 ชม. แต่ KPI หลายรายการยังต้องแก้ เช่น EA ค้าง dialog, GitHub backup 403 และ n8n FK/pruning"
  }
 ]
