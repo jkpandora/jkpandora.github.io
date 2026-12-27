@@ -13,8 +13,8 @@
 <link rel="preconnect" href="https://cf.shopee.co.th">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Kanit:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./shop.css">
-<link rel="stylesheet" href="./store.css">
+<link rel="stylesheet" href="./shop.css?v=2">
+<link rel="stylesheet" href="./store.css?v=2">
 </head>
 <body class="store">
 <header class="hd"><div class="wrap hi">
@@ -23,8 +23,8 @@
 <nav class="nv"><a href="./?c=best">ขายดี</a><a href="./?c=deals">ลดราคา</a><a href="./#read">บทความ</a></nav></div></header>
 <main>
 <div id="home">
-<section class="hero" id="hero"><i class="sun"></i><i class="cl a"></i><i class="cl b"></i><i class="cl c"></i>
-<img class="fall" src="./logo.png" alt="" width="256" height="256"><canvas id="scene" role="img" aria-label="ถุงช้อปปิ้ง JK SHOP มีสินค้าลอยออกมาจากถุง"></canvas>
+<section class="hero" id="hero"><i class="cl a"></i><i class="cl b"></i><i class="cl c"></i>
+<picture><source media="(max-width:900px)" srcset="./hero-m.webp"><img class="fall" src="./hero.webp" alt="" fetchpriority="high"></picture><canvas id="scene" role="img" aria-label="ถุงช้อปปิ้ง JK SHOP มีสินค้าลอยออกมาจากถุง"></canvas>
 <div class="wrap say"><h1><span>ของดีน่าใช้</span><span>คัดมาให้ทุกวัน</span></h1><p>สินค้าขายดีจาก Shopee รีวิว 4.5 ขึ้นไป</p><div class="act"><a class="btn" href="#best">ดูสินค้าขายดี</a><a class="btn alt" href="./?c=deals">ดูของลดราคา</a></div></div></section>
 <section class="wrap pn"><h2>หมวดหมู่</h2><div class="cats" id="cats"></div></section>
 <section class="wrap pn dl" id="deals"><div class="hh"><h2>⚡ ลดราคาวันนี้</h2><p id="du"></p><a href="./?c=deals">ดูทั้งหมด</a></div><div class="row" data-src="deals"></div></section>
@@ -68,7 +68,7 @@ function home(){
  $('rows').replaceChildren(...IX.cats.map(c=>{const s=el('section','wrap pn'),h=el('div','hh'),r=el('div','row'),m=el('a','','ดูทั้งหมด');m.href='./?c='+c.id;h.append(el('h2','',c.name),el('p','','Top '+c.count),m);r.dataset.src=c.id;bones(r,5);s.append(h,r);return s}));
  document.querySelectorAll('.row[data-src]').forEach(r=>{if(!r.children.length)bones(r,5);near.observe(r)});
  get('../data/shop.json').then(d=>{const x=(d.items||[]).filter(p=>safe(p.post_url)&&safe(p.link)).slice(0,10);if(x.length){$('page').hidden=false;fill($('pager'),x)}}).catch(()=>{});
- import('./scene.js').catch(()=>{})}
+ const go=()=>import('./scene.js?v=2').catch(()=>{});addEventListener('load',()=>setTimeout(()=>(window.requestIdleCallback||setTimeout)(go,{timeout:4000}),1200));if(document.readyState==='complete')setTimeout(go,1500)}
 let cur=[],ranked=true;
 const show=()=>{const s=$('s').value,o=[...cur];if(s==='off')o.sort((a,b)=>(b.off||0)-(a.off||0));if(s==='low')o.sort((a,b)=>a.price-b.price);if(s==='high')o.sort((a,b)=>b.price-a.price);if(s==='sold')o.sort((a,b)=>(b.sales||0)-(a.sales||0));fill($('lg'),o,ranked&&s==='sold')};
 function list(t,sub,active){
