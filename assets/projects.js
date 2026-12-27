@@ -1,6 +1,7 @@
 // รายชื่อระบบ/โปรเจกต์ทั้งหมดที่โชว์บนหน้า Hub
 // ถ้าจะเพิ่มระบบใหม่ ให้เพิ่มทีละ 1 บรรทัดตรงนี้ (status: "live" หรือ "soon")
 window.PROJECTS = [
+  { icon:"🛍️", name:"Jk-shop", desc:"รวมสินค้าที่เพจ Jk-shop โพสต์ คัดจากสินค้าขายดี คะแนนรีวิว 4.5 ขึ้นไป อัปเดตอัตโนมัติด้วย n8n", path:"shop/", tags:["n8n","Shopee Affiliate","Facebook"], status:"live" },
   { icon:"🖥️", name:"Aetox VPS Ops", desc:"ดูแล VPS ด้วยทีม AI 20 แผนก + n8n AI Supervisor (Gemini) แจ้งเตือนผ่าน Telegram", path:"projects/aetox-vps/", tags:["AI Agent","n8n","Docker","VPS"], status:"live" },
   { icon:"📈", name:"XAUUSD Dashboard", desc:"สรุปข่าวและวิเคราะห์ทอง XAUUSD รายวัน อัปเดตอัตโนมัติทุกเช้า", path:"projects/xauusd-dashboard/", tags:["MT5","n8n","Trading"], status:"live" },
   { icon:"💬", name:"JK Pandora LINE Bot", desc:"แชทบอต LINE + Telegram ตอบคำถามเรื่อง VPS ระบบเทรด และข่าวทอง ด้วยทีม AI", path:"projects/line-bot/", tags:["AI Agent","LINE","Telegram"], status:"live" },
