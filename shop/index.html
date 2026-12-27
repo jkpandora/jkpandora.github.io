@@ -10,55 +10,83 @@
 <meta property="og:title" content="Jk-shop · ของดีน่าใช้ คัดมาให้ทุกวัน"><meta property="og:description" content="รวมสินค้าขายดีที่เพจ Jk-shop คัดมาให้ คะแนนรีวิว 4.5 ขึ้นไป พร้อมบทความช่วยเลือกซื้อและวิธีใช้โค้ดส่วนลด Shopee"><meta property="og:url" content="https://jkpandora.github.io/shop/">
 <meta property="og:image" content="https://jkpandora.github.io/shop/cover.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="676"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="./logo.png">
+<link rel="preconnect" href="https://cf.shopee.co.th">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Kanit:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./shop.css">
+<link rel="stylesheet" href="./store.css">
 </head>
-<body>
-<header class="top"><div class="wrap"><a class="brand" href="./"><img src="./logo.png" alt="" width="40" height="40">Jk-shop</a><a class="l" href="./#shop">สินค้า</a><a class="l" href="./#read">บทความ</a><a class="l h" href="../">JK Pandora</a></div></header>
+<body class="store">
+<header class="hd"><div class="wrap hi">
+<a class="brand" href="./"><img src="./logo.png" alt="" width="44" height="44">Jk-shop</a>
+<form class="sr" id="sf" role="search"><input id="q" type="search" placeholder="ค้นหาสินค้าทุกหมวด" aria-label="ค้นหาสินค้า" autocomplete="off"><button aria-label="ค้นหา"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button></form>
+<nav class="nv"><a href="./?c=best">ขายดี</a><a href="./?c=deals">ลดราคา</a><a href="./#read">บทความ</a></nav></div></header>
 <main>
+<div id="home">
 <section class="hero" id="hero"><i class="sun"></i><i class="cl a"></i><i class="cl b"></i><i class="cl c"></i>
 <img class="fall" src="./logo.png" alt="" width="256" height="256"><canvas id="scene" role="img" aria-label="ถุงช้อปปิ้ง JK SHOP มีสินค้าลอยออกมาจากถุง"></canvas>
-<div class="wrap say"><h1><span>ของดีน่าใช้</span><span>คัดมาให้ทุกวัน</span></h1><p>สินค้าขายดีจาก Shopee รีวิว 4.5 ขึ้นไป</p><div class="act"><a class="btn" href="#shop">ดูสินค้า</a><a class="btn alt" href="#read">อ่านก่อนซื้อ</a></div></div></section>
-<div class="tape" aria-label="แฮชแท็กของร้าน"><div><span>#Jkshop</span><span>#ของดีบอกต่อ</span><span>#ของมันต้องมี</span><span>#ของน่าใช้</span><span>#รีวิวของดี</span><span>#ป้ายยาShopee</span><span>#โค้ดส่วนลดShopee</span><span>#ช้อปออนไลน์</span><span class="dup" style="display:contents" aria-hidden="true"><span>#Jkshop</span><span>#ของดีบอกต่อ</span><span>#ของมันต้องมี</span><span>#ของน่าใช้</span><span>#รีวิวของดี</span><span>#ป้ายยาShopee</span><span>#โค้ดส่วนลดShopee</span><span>#ช้อปออนไลน์</span></span></div></div>
-<section class="sec wrap" id="shop"><h2>สินค้าที่คัดมาแล้ว</h2><p class="d" id="sub">ขายดี รีวิวดี และเพิ่มชิ้นใหม่ตามที่เพจ Jk-shop โพสต์</p>
-<div class="bar" id="bar" hidden><input id="q" type="search" placeholder="ค้นหาสินค้า" aria-label="ค้นหาสินค้า"><select id="s" aria-label="เรียงลำดับ"><option value="new">ใหม่ล่าสุด</option><option value="sold">ขายดี</option><option value="low">ราคาต่ำไปสูง</option></select></div>
-<div class="items" id="items"></div><div class="empty" id="empty">กำลังโหลด…</div></section>
+<div class="wrap say"><h1><span>ของดีน่าใช้</span><span>คัดมาให้ทุกวัน</span></h1><p>สินค้าขายดีจาก Shopee รีวิว 4.5 ขึ้นไป</p><div class="act"><a class="btn" href="#best">ดูสินค้าขายดี</a><a class="btn alt" href="./?c=deals">ดูของลดราคา</a></div></div></section>
+<section class="wrap pn"><h2>หมวดหมู่</h2><div class="cats" id="cats"></div></section>
+<section class="wrap pn dl" id="deals"><div class="hh"><h2>⚡ ลดราคาวันนี้</h2><p id="du"></p><a href="./?c=deals">ดูทั้งหมด</a></div><div class="row" data-src="deals"></div></section>
+<section class="wrap pn" id="best"><div class="hh"><h2>ขายดีที่สุด</h2><p>รวมทุกหมวด เรียงตามยอดขาย</p><a href="./?c=best">ดูทั้งหมด</a></div><div class="gr" id="bestg"></div></section>
+<section class="wrap pn" id="page" hidden><div class="hh"><h2>จากเพจ Jk-shop</h2></div><div class="row" id="pager"></div></section>
+<div id="rows"></div>
 <section class="sec wrap" id="read"><h2>อ่านก่อนซื้อ</h2><p class="d">เลือกของให้ถูกและจ่ายให้คุ้ม ใช้เวลาอ่านไม่กี่นาที</p><ul class="read"><li class="rv"><a href="./shopee-code.html"><i aria-hidden="true">🎟️</i><div><h3>วิธีใช้โค้ดส่วนลด Shopee ให้คุ้ม เช็ก 5 จุดก่อนกดสั่ง</h3><p>ลำดับการเก็บโค้ด วิธีเทียบราคาสุทธิ และเหตุผลที่โค้ดใช้ไม่ได้ ก่อนกดสั่งซื้อใน Shopee</p></div></a></li><li class="rv"><a href="./check-shop.html"><i aria-hidden="true">🔎</i><div><h3>ซื้อของออนไลน์ให้ปลอดภัย วิธีดูรีวิวและเช็กร้านก่อนโอน</h3><p>วิธีอ่านรีวิว สัญญาณเตือนของร้านที่ควรเลี่ยง และสิ่งที่ต้องทำเมื่อของมาถึง</p></div></a></li><li class="rv"><a href="./powerbank.html"><i aria-hidden="true">🔋</i><div><h3>เลือกพาวเวอร์แบงก์อย่างไร ดู mAh, วัตต์ และขึ้นเครื่องได้ไหม</h3><p>วิธีเลือกความจุและกำลังชาร์จของพาวเวอร์แบงก์ พร้อมสูตรคำนวณ Wh สำหรับขึ้นเครื่องบิน</p></div></a></li><li class="rv"><a href="./tumbler.html"><i aria-hidden="true">🥤</i><div><h3>เลือกแก้วเก็บความเย็นให้เหมาะกับการใช้งาน ดูอะไรบ้าง</h3><p>เทียบขนาด วัสดุ ฝา และวิธีล้างแก้วเก็บความเย็น ก่อนเลือกซื้อ</p></div></a></li></ul></section>
-<section class="sec wrap"><h2>ชอบร้านนี้ ส่งต่อให้เพื่อน</h2><p class="d">แชร์หน้านี้ลง Facebook หรือ LINE</p><p class="share"><a class="btn alt" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fjkpandora.github.io%2Fshop%2F" target="_blank" rel="noopener">แชร์ลง Facebook</a><a class="btn alt" href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Fjkpandora.github.io%2Fshop%2F" target="_blank" rel="noopener">แชร์ใน LINE</a></p>
-<p class="nt">ลิงก์สินค้าในหน้านี้เป็นลิงก์ Affiliate ทางร้านอาจได้รับค่าคอมมิชชัน โดยราคาที่คุณจ่ายไม่เพิ่ม · ราคา ยอดขาย และคะแนนเป็นข้อมูล ณ วันที่แสดง โปรดเช็กหน้าสินค้าก่อนสั่งซื้อ</p></section>
+</div>
+<section id="list" class="wrap" hidden><div class="chips" id="chips"></div><div class="lh"><div><h1 id="lt"></h1><p id="ls"></p></div><label>เรียงตาม <select id="s"><option value="sold">ขายดี</option><option value="off">ลดมากสุด</option><option value="low">ราคาต่ำไปสูง</option><option value="high">ราคาสูงไปต่ำ</option></select></label></div><div class="gr" id="lg"></div></section>
+<div class="wrap"><div class="empty" id="msg" hidden></div></div>
 </main>
-<script>
-const $=id=>document.getElementById(id),fmt=n=>Number(n).toLocaleString('th-TH');let all=[];
-const safe=u=>{try{return new URL(u).protocol==='https:'?u:''}catch{return''}};
+<footer class="ft"><div class="wrap"><div><b>Jk-shop</b><p>เว็บแนะนำสินค้าของเพจ Jk-shop ไม่ใช่เว็บของ Shopee การสั่งซื้อ ชำระเงิน และจัดส่งทำใน Shopee</p></div><div><p class="share"><a class="btn alt" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fjkpandora.github.io%2Fshop%2F" target="_blank" rel="noopener">แชร์ลง Facebook</a><a class="btn alt" href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Fjkpandora.github.io%2Fshop%2F" target="_blank" rel="noopener">แชร์ใน LINE</a></p></div>
+<p class="nt">ลิงก์สินค้าเป็นลิงก์ Affiliate ทางร้านอาจได้รับค่าคอมมิชชัน โดยราคาที่คุณจ่ายไม่เพิ่ม · ราคา ส่วนลด ยอดขาย และคะแนนอัปเดตวันละครั้ง โปรดเช็กหน้าสินค้าก่อนสั่งซื้อ · <a href="./privacy.html">นโยบายความเป็นส่วนตัว</a></p></div></footer>
+<script type="module">
+const $=id=>document.getElementById(id),fmt=n=>Number(n).toLocaleString('th-TH'),D='../data/shop/';
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
-function link(c,x,u){const a=el('a',c,x);a.href=u;a.target='_blank';a.rel='sponsored noopener';return a}
-function card(p){
- const c=el('article','it rv'),ph=el('div','ph'),b=el('div','b'),img=safe(p.image);
- if(img){const i=el('img');i.src=img;i.alt='';i.loading='lazy';i.referrerPolicy='no-referrer';i.onerror=()=>i.remove();ph.append(i)}
- b.append(el('h3','',p.name));
- if(+p.price)b.append(el('div','pr','฿'+fmt(p.price)));
- b.append(el('div','mt',[+p.rating?'★ '+(Math.floor(p.rating*100+1e-6)/100):'',+p.sales?'ขายแล้ว '+fmt(p.sales):''].filter(Boolean).join(' · ')));
- b.append(el('div','mt','ราคาเมื่อ '+new Date(p.posted_at).toLocaleDateString('th-TH',{timeZone:'Asia/Bangkok',day:'numeric',month:'short',year:'2-digit'})));
- if(Array.isArray(p.tags)&&p.tags.length){const g=el('div','tg');p.tags.slice(0,3).forEach(t=>{const x=el('button','','#'+t);x.type='button';x.onclick=()=>{$('q').value=t;draw();$('bar').scrollIntoView({block:'center'})};g.append(x)});b.append(g)}
- b.append(link('go','ดูใน Shopee',p.link));
- if(safe(p.post_url))b.append(link('fb','ดูโพสต์ใน Facebook',p.post_url));
- c.append(ph,b);return c}
-function empty(t,d){$('empty').hidden=!t;if(t)$('empty').replaceChildren(el('b','',t),d)}
-const io=new IntersectionObserver(es=>es.filter(e=>e.isIntersecting).forEach((e,i)=>{e.target.style.transitionDelay=Math.min(i*70,420)+'ms';e.target.classList.add('in');io.unobserve(e.target);setTimeout(()=>{e.target.classList.remove('rv','in');e.target.style.transitionDelay=''},1300)}),{rootMargin:'0px 0px -6% 0px'});
-const watch=()=>document.querySelectorAll('.rv:not(.in)').forEach(e=>io.observe(e));
-function draw(){
- const q=$('q').value.trim().toLowerCase(),s=$('s').value;
- const r=all.filter(p=>(p.name+' '+(p.tags||[]).join(' ')).toLowerCase().includes(q)).sort((a,b)=>s==='sold'?b.sales-a.sales:s==='low'?a.price-b.price:new Date(b.posted_at)-new Date(a.posted_at));
- $('items').replaceChildren(...r.map(card));watch();empty(r.length?'':'ไม่พบสินค้าที่ค้นหา','ลองใช้คำที่สั้นลง')}
-$('q').oninput=$('s').onchange=draw;
-fetch('../data/shop.json?t='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
- all=(d.items||[]).filter(p=>p&&p.name&&safe(p.link));
- if(!all.length)return empty('กำลังเตรียมสินค้าชุดแรก','สินค้าจะขึ้นที่นี่ทันทีหลังเพจ Jk-shop โพสต์');
- $('bar').hidden=false;$('sub').textContent='ขายดี รีวิวดี ตอนนี้มี '+all.length+' ชิ้น';draw()
-}).catch(()=>empty('โหลดรายการสินค้าไม่สำเร็จ','ลองรีเฟรชหน้านี้อีกครั้ง'));
-document.documentElement.classList.add('js');watch();
-import('./scene.js').catch(()=>{});
+const safe=u=>{try{return new URL(u).protocol==='https:'?u:''}catch{return''}};
+const get=u=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(r.status);return r.json()});
+const mem={},load=id=>mem[id]??=get(D+id+'.json').then(d=>d.items).catch(e=>{delete mem[id];throw e});
+let IX;
+const link=p=>safe(p.link)||'https://s.shopee.co.th/an_redir?'+new URLSearchParams({origin_link:`https://shopee.co.th/product/${p.shop}/${p.id}`,affiliate_id:IX.affiliate_id,sub_id:'jkshop'});
+const pic=(u,big)=>{const i=el('img');i.src=safe(u);i.alt='';i.loading='lazy';i.decoding='async';i.referrerPolicy='no-referrer';i.width=i.height=big?300:120;i.onerror=()=>i.remove();return i};
+function card(p,rank){
+ const a=el('a','it');a.href=link(p);a.target='_blank';a.rel='sponsored noopener';
+ const ph=el('div','ph');ph.append(pic(p.image,1));if(rank)ph.append(el('b','rk'+(rank<4?' t':''),rank));if(p.off)ph.append(el('b','of','-'+p.off+'%'));
+ const b=el('div','b');b.append(el('h3','',p.name));
+ const pr=el('div','pl');pr.append(el('span','pr','฿'+fmt(p.price)));if(p.was)pr.append(el('s','','฿'+fmt(p.was)));b.append(pr);
+ b.append(el('div','mt',[p.rating?'★ '+Math.floor(p.rating*100+1e-6)/100:'',p.sales?'ขายแล้ว '+fmt(p.sales):''].filter(Boolean).join(' · ')));
+ if(p.mall)b.append(el('span','ml','ร้านทางการ'));
+ b.append(el('span','go','ซื้อใน Shopee'));a.append(ph,b);return a}
+const fill=(box,items,ranked)=>box.replaceChildren(...items.map((p,i)=>card(p,ranked?i+1:0)));
+const bones=(box,n)=>box.replaceChildren(...Array.from({length:n},()=>el('div','it bone')));
+const say=(t,d)=>{$('msg').hidden=!t;if(t)$('msg').replaceChildren(el('b','',t),d||'')};
+const cat=c=>{const a=el('a','ct');a.href='./?c='+c.id;const s=el('span');s.append(pic(c.image));a.append(s,el('em','',c.name));return a};
+// แถวสินค้าแต่ละหมวด โหลดเมื่อเลื่อนมาถึง
+const near=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;near.unobserve(e.target);const r=e.target;load(r.dataset.src).then(x=>x.length?fill(r,x.slice(0,20),r.dataset.src!=='deals'):r.closest('section').remove()).catch(()=>r.closest('section').remove())}),{rootMargin:'500px'});
+function home(){
+ $('cats').replaceChildren(...IX.cats.map(cat));
+ $('du').textContent='ลด 20% ขึ้นไป ราคาเมื่อ '+new Date(IX.updated_at).toLocaleString('th-TH',{timeZone:'Asia/Bangkok',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+' น.';
+ bones($('bestg'),10);load('best').then(x=>fill($('bestg'),x.slice(0,10),1)).catch(()=>$('best').remove());
+ $('rows').replaceChildren(...IX.cats.map(c=>{const s=el('section','wrap pn'),h=el('div','hh'),r=el('div','row'),m=el('a','','ดูทั้งหมด');m.href='./?c='+c.id;h.append(el('h2','',c.name),el('p','','Top '+c.count),m);r.dataset.src=c.id;bones(r,5);s.append(h,r);return s}));
+ document.querySelectorAll('.row[data-src]').forEach(r=>{if(!r.children.length)bones(r,5);near.observe(r)});
+ get('../data/shop.json').then(d=>{const x=(d.items||[]).filter(p=>safe(p.post_url)&&safe(p.link)).slice(0,10);if(x.length){$('page').hidden=false;fill($('pager'),x)}}).catch(()=>{});
+ import('./scene.js').catch(()=>{})}
+let cur=[],ranked=true;
+const show=()=>{const s=$('s').value,o=[...cur];if(s==='off')o.sort((a,b)=>(b.off||0)-(a.off||0));if(s==='low')o.sort((a,b)=>a.price-b.price);if(s==='high')o.sort((a,b)=>b.price-a.price);if(s==='sold')o.sort((a,b)=>(b.sales||0)-(a.sales||0));fill($('lg'),o,ranked&&s==='sold')};
+function list(t,sub,active){
+ $('home').hidden=true;$('list').hidden=false;$('lt').textContent=t;$('ls').textContent=sub;document.title=t+' | Jk-shop';
+ const chip=(id,n)=>{const a=el('a',id===active?'on':'',n);a.href='./?c='+id;if(id===active)a.setAttribute('aria-current','page');return a};
+ $('chips').replaceChildren(chip('best','ขายดีที่สุด'),chip('deals','ลดราคา'),...IX.cats.map(c=>chip(c.id,c.name)));$('chips').querySelector('.on')?.scrollIntoView({block:'nearest',inline:'center'});bones($('lg'),10)}
+async function start(){
+ const u=new URLSearchParams(location.search),c=u.get('c'),q=(u.get('q')||'').trim();
+ if(!q&&!c)return home();
+ if(q){$('q').value=q;ranked=false;list('ค้นหา "'+q+'"','กำลังค้นหาทุกหมวด');
+  const all=(await Promise.allSettled(['deals',...IX.cats.map(c=>c.id)].map(load))).flatMap(r=>r.value||[]),w=q.toLowerCase().split(/\s+/),names=Object.fromEntries(IX.cats.map(c=>[c.id,c.name]));
+  cur=[...new Map(all.map(p=>[p.id,p])).values()].filter(p=>{const n=(p.name+' '+(names[p.cat]||'')).toLowerCase();return w.every(x=>n.includes(x))});
+  $('ls').textContent='พบ '+cur.length+' ชิ้น';show();if(!cur.length)say('ไม่พบสินค้าที่ค้นหา','ลองใช้คำที่สั้นลง หรือเลือกหมวดหมู่ด้านบน');return}
+ const m=c==='best'?{name:'ขายดีที่สุด'}:c==='deals'?{name:'ลดราคาวันนี้'}:IX.cats.find(x=>x.id===c);
+ if(!m){$('home').hidden=true;return say('ไม่พบหมวดนี้','กลับไปหน้าแรกเพื่อเลือกหมวดอื่น')}
+ list(m.name,'',c);cur=await load(c);$('ls').textContent=(c==='deals'?'ลด 20% ขึ้นไป ':'ขายดี Top ')+cur.length+(c==='deals'?' ชิ้น':'');show();if(!cur.length)say('ยังไม่มีสินค้าในรายการนี้','รายการอัปเดตทุกวัน กลับมาดูใหม่ได้')}
+$('s').onchange=show;$('sf').onsubmit=e=>{e.preventDefault();const q=$('q').value.trim();location.href=q?'./?q='+encodeURIComponent(q):'./'};
+get(D+'index.json').then(d=>{IX=d;return start()}).then(()=>{if(location.hash&&!$('home').hidden)document.querySelector(location.hash)?.scrollIntoView()}).catch(()=>{$('list').hidden=true;say('โหลดรายการสินค้าไม่สำเร็จ','ลองรีเฟรชหน้านี้อีกครั้ง')});
 </script>
 </body>
 </html>
