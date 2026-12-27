@@ -94,3 +94,4 @@
 @media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){.gr .it,.cats .ct{animation:rise linear backwards;animation-timeline:view();animation-range:entry 0% entry 60%}@keyframes rise{from{opacity:.2;transform:translateY(34px) scale(.95)}}}}
 /* จอกว้าง 901-1200: ย่อฉากให้ของทุกชิ้นอยู่ในจอ */
 @media(min-width:901px) and (max-width:1200px){.st{left:69%;transform:scale(.82)}}
+.guide h2{font-size:22px;margin:26px 0 8px}.guide h2:first-child{margin-top:0}.guide ul{margin:0;padding-left:22px}.guide li{margin:5px 0}.guide a{color:#1149b8}.guide table{border-collapse:collapse;width:100%;max-width:520px}.guide th,.guide td{text-align:left;padding:9px 0;border-bottom:1px solid #d9e8f6;font-weight:500}.guide td{text-align:right;font-weight:600}.nx{display:flex;flex-wrap:wrap;gap:8px}.nx a{padding:7px 14px;border-radius:99px;background:#eaf4fd;text-decoration:none}
