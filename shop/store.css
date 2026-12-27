@@ -76,3 +76,19 @@
 .store .hero:after{content:'';position:absolute;left:0;right:0;bottom:0;height:46px;background:linear-gradient(rgba(233,243,253,0),#e9f3fd);z-index:2;pointer-events:none}
 .store .say h1 span{-webkit-text-stroke:0;text-shadow:none;background:none;color:#0b2f86}.store .say h1 span+span{color:#c9121b}.store .say h1{-webkit-text-stroke:0;text-shadow:none;filter:none}
 .store .btn{box-shadow:0 8px 18px rgba(12,40,110,.22)}
+/* เมฆมีปริมาตร: ก้อนเดียวกันสองชั้นพองยุบสวนทางกัน */
+.store .cl:before,.fg:before{content:'';position:absolute;inset:0;width:auto;height:auto;border-radius:0;background:url(real/cloud.webp) 0/100% no-repeat;opacity:.75;transform:scaleX(-1)}
+.play .cl:before{animation:puff 9s ease-in-out infinite alternate}.play .cl.b:before{animation-duration:12s}.play .fg:before{animation:puff 7s ease-in-out infinite alternate}.play .f2:before{animation-duration:8.5s}
+@keyframes puff{from{transform:scaleX(-1) scale(.93,.96) rotate(-2deg)}to{transform:scaleX(-1) scale(1.09,1.06) translateY(-5px) rotate(3deg)}}
+.store .cl.a{animation-duration:70s}.store .cl.b{animation-duration:95s}.store .cl.c{animation-duration:125s}
+/* หมอกบาง ๆ ไหลผ่านหน้าแท่น */
+.mist{position:absolute;bottom:-34px;left:0;width:200%;height:120px;background:radial-gradient(closest-side,rgba(255,255,255,.75),rgba(255,255,255,0)) 0 0/420px 120px repeat-x;opacity:.55;z-index:1;pointer-events:none}.m2{bottom:-20px;opacity:.35;background-size:640px 110px}
+.play .m1{animation:mi 34s linear infinite}.play .m2{animation:mi2 47s linear infinite}@keyframes mi{to{transform:translateX(-840px)}}@keyframes mi2{from{transform:translateX(-640px)}to{transform:none}}
+/* เงาหายใจตามการขยับของสินค้า */
+.play .s3{animation:sh 7s 2.4s infinite}.play .s4{animation:sh 9s 4.6s infinite}@keyframes sh{0%,16%,100%{transform:none;opacity:1}3%{transform:scale(1.07)}7%{transform:scale(.8);opacity:.5}11%{transform:scale(1.05)}}
+/* ทั้งแท่นลอยเบา ๆ บนเมฆ */
+.play .st{animation:lift 9s 1.4s ease-in-out infinite}@keyframes lift{50%{translate:0 -6px}}
+/* หมวดหมู่และการ์ดสินค้า */
+.ct span{transition:transform .35s cubic-bezier(.2,1.6,.4,1),box-shadow .35s}.it{transition:transform .35s cubic-bezier(.2,.8,.3,1),box-shadow .35s}.it .ph img{transition:transform .6s cubic-bezier(.2,.8,.3,1)}
+@media(hover:hover){.ct:hover span{transform:translateY(-6px) rotate(-3deg) scale(1.06);box-shadow:0 12px 20px rgba(14,46,120,.2)}.it:hover{transform:translateY(-5px);box-shadow:0 14px 26px rgba(14,46,120,.16)}.it:hover .ph img{transform:scale(1.06)}}
+@media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){.gr .it,.cats .ct{animation:rise linear backwards;animation-timeline:view();animation-range:entry 0% entry 60%}@keyframes rise{from{opacity:.2;transform:translateY(34px) scale(.95)}}}}
