@@ -1,6 +1,24 @@
 {
- "updated_at": "2026-12-27T06:00:06+07:00",
+ "updated_at": "2026-12-28T06:00:12+07:00",
  "days": [
+  {
+   "date": "2026-12-28",
+   "headline": "สรุปข่าวฟอเรกซ์และทองคำรายวัน (XAU/USD) — จันทร์ที่ 28 ธันวาคม 2026",
+   "price": "$3,647",
+   "change": "+0.11%",
+   "bias": "ราคาปรับขึ้น",
+   "points": [
+    "ตลาดฟอเรกซ์และทองคำเตรียมเปิดทำการสัปดาห์สุดท้ายของปี 2026 (28–31 ธ.ค.) โดยราคาทองคำ (XAU/USD) ทรงตัวเปิดสัปดาห์บริเวณ $3,647 – $3,648.35 / ออนซ์ (+0.11%) (Liquid, The Yong Trades) ด้านดัชนีค่าเงินดอลลาร์ (DXY) ยืนแข็งแกร่งแถว 106.06 (MarketPlayerPro) ขณะที่ตลาดอังกฤษและแคนาดาปิดทำการชดเชยวัน Boxing Day ในวันนี้ ทำให้…"
+   ],
+   "calendar": [
+    "ตลอดวัน (GBP/CAD): ตลาดอังกฤษและแคนาดาปิดทำการชดเชยวัน Boxing Day (The Yong Trades)",
+    "ช่วงเช้า (JPY): BoJ Summary of Opinions (STL.News)",
+    "20:30 น. (USD): Advance Goods Trade Balance (พ.ย.) (คาด -$145.7B เทียบ -$150.3B) และ Wholesale Inventories (พ…",
+    "22:30 น. (USD): Dallas Fed Manufacturing Index (ธ.ค.) (The Yong Trades)"
+   ],
+   "src_len": 1400,
+   "ai": false
+  },
   {
    "date": "2026-12-27",
    "headline": "สรุปข่าวฟอเรกซ์และทองคำรายวัน (XAU/USD) — อาทิตย์ที่ 27 ธันวาคม 2026",
