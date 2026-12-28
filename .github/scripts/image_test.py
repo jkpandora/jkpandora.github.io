@@ -6,7 +6,7 @@ random.seed(7);srv=subprocess.Popen([sys.executable,'-m','http.server','8099'],s
 v=json.load(open('out/vec.json'));pick=random.sample(list(zip(v['ids'],v['img'])),12);res=[]
 with sync_playwright() as p:
     b=getattr(p,sys.argv[1]).launch();g=b.new_page(viewport={'width':390,'height':844});log=[];g.on('pageerror',lambda e:log.append(str(e)));g.on('console',lambda m:log.append(m.text[:300]) if m.type in('error','warning') else None)
-    for n in('vec.json','vec.bin'): g.route('**/vectors/'+n,lambda r,n=n:r.fulfill(path='out/'+n,headers={'access-control-allow-origin':'*'}))
+    g.route('**/vectors/vec.*',lambda r:r.fulfill(path='out/'+r.request.url.split('/')[-1],headers={'access-control-allow-origin':'*'}))
     g.goto('http://localhost:8099/shopee/');g.wait_for_selector('.cam')
     for i,(id,im) in enumerate(pick):
         if im.endswith('.jpg') or '?' in im: continue
