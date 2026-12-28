@@ -15,12 +15,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Kanit:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./shop.css?v=2">
-<link rel="stylesheet" href="./store.css?v=10">
+<link rel="stylesheet" href="./store.css?v=11">
 </head>
 <body class="store" data-c="mom-baby">
 <header class="hd"><div class="wrap hi">
 <a class="brand" href="./"><img src="./logo.png?v=3" alt="" width="44" height="44">Jk-shop</a>
-<form class="sr" id="sf" role="search"><input id="q" type="search" placeholder="ค้นหาสินค้าทุกหมวด" aria-label="ค้นหาสินค้า" autocomplete="off"><button aria-label="ค้นหา"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button></form>
+<form class="sr" id="sf" role="search"><input id="q" type="search" placeholder="พิมพ์ชื่อ หรือแตะกล้องหาด้วยรูป" aria-label="ค้นหาสินค้า" autocomplete="off"><button aria-label="ค้นหา"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button></form>
 <nav class="nv"><a href="./best.html">ขายดี</a><a href="./deals.html">ลดราคา</a><a href="./#read">บทความ</a></nav></div></header>
 <main>
 <div id="home" hidden><!--home--><!--/home--></div>
@@ -32,6 +32,7 @@
 <p class="nt">ลิงก์สินค้าเป็นลิงก์ Affiliate ทางร้านอาจได้รับค่าคอมมิชชัน โดยราคาที่คุณจ่ายไม่เพิ่ม · ราคา ส่วนลด ยอดขาย และคะแนนอัปเดตวันละครั้ง โปรดเช็กหน้าสินค้าก่อนสั่งซื้อ · <a href="./privacy.html">นโยบายความเป็นส่วนตัว</a></p></div></footer>
 <script type="module">
 import{rank,suggest,shopeeSearch}from'./search.js?v=1';
+import{camera,similar}from'./image-search.js?v=1';
 import{shell,heart,seen,slides,feed,saved}from'./app.js?v=1';
 const $=id=>document.getElementById(id),fmt=n=>Number(n).toLocaleString('th-TH'),D='../data/shop/';
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
@@ -74,6 +75,13 @@ function list(t,sub,active){
  $('home').hidden=true;$('list').hidden=false;const st=own&&own===active;$('guide').hidden=!st;if(!st){$('lt').textContent=t;$('ls').textContent=sub;document.title=t+' | Jk-shop'}
  const chip=(id,n)=>{const a=el('a',id===active?'on':'',n);a.href=to(id);if(id===active)a.setAttribute('aria-current','page');return a};
  $('chips').replaceChildren(chip('best','ขายดีที่สุด'),chip('deals','ลดราคา'),...IX.cats.map(c=>chip(c.id,c.name)));$('chips').querySelector('.on')?.scrollIntoView({block:'nearest',inline:'center'});if(!st)bones($('lg'),10)}
+let imgN=0;async function byImage(file){const n=++imgN;document.querySelector('.sg')?.setAttribute('hidden','');$('home').hidden=true;$('list').hidden=false;$('guide').hidden=true;$('chips').hidden=true;$('s').parentElement.hidden=true;document.querySelectorAll('.more:not(#fdm),.ln,.iq').forEach(x=>x.remove());scrollTo(0,0);say('');$('q').value='';
+ $('lt').textContent='สินค้าที่คล้ายกับรูปของคุณ';document.title='ค้นหาด้วยรูป | Jk-shop';const im=el('img','iq');im.alt='รูปที่ใช้ค้นหา';im.src=URL.createObjectURL(file);$('lt').parentElement.prepend(im);bones($('lg'),6);
+ const note=t=>{if(n===imgN)$('ls').textContent=t};
+ try{const[r,a]=await Promise.all([similar(file,note),all()]);if(n!==imgN)return;const by=new Map(a.map(p=>[p.id,p])),x=r.map(([id,s])=>[by.get(id),s]).filter(v=>v[0]),top=x[0]?.[1]||0,ok=x.filter(v=>v[1]>=Math.max(.3,top-.3)).slice(0,24);
+  $('lg').dataset.top=top.toFixed(3);fill($('lg'),ok.map(v=>v[0]));note(ok.length?(top>=.55?'พบ '+ok.length+' ชิ้น เรียงจากคล้ายที่สุด':'ไม่มีชิ้นที่เหมือนกันพอดี แสดงชิ้นที่ใกล้เคียง '+ok.length+' ชิ้น'):'');
+  if(!ok.length)say('ไม่พบสินค้าที่คล้ายกัน','ลองครอปรูปให้เห็นสินค้าชิ้นเดียว หรือพิมพ์ชื่อสินค้าแทน')}
+ catch(e){console.warn('image-search',e);if(n===imgN){$('lg').replaceChildren();note('');say('ค้นหาด้วยรูปไม่สำเร็จ','เช็กว่าเป็นไฟล์รูป JPG หรือ PNG และอินเทอร์เน็ตใช้ได้ แล้วลองอีกครั้ง หรือพิมพ์ชื่อสินค้าแทน')}}}
 async function start(){
  const u=new URLSearchParams(location.search),old=u.get('c'),c=old||own,q=(u.get('q')||'').trim();
  if(old&&!q&&IX.pages&&['best','deals',...IX.cats.map(x=>x.id)].includes(old))return location.replace(to(old));
@@ -90,7 +98,7 @@ async function start(){
  if(!m){$('home').hidden=true;return say('ไม่พบหมวดนี้','กลับไปหน้าแรกเพื่อเลือกหมวดอื่น')}
  list(m.name,'',c);cur=await load(c);if(own===c){ranked=c!=='deals';show();return}$('ls').textContent=(c==='deals'?'ลด 20% ขึ้นไป ':'ขายดี Top ')+cur.length+(c==='deals'?' ชิ้น':'');show();if(!cur.length)say('ยังไม่มีสินค้าในรายการนี้','รายการอัปเดตทุกวัน กลับมาดูใหม่ได้')}
 $('s').onchange=show;$('sf').onsubmit=e=>{e.preventDefault();const q=$('q').value.trim();location.href='./'+(q?'?q='+encodeURIComponent(q):'')};
-get(D+'index.json').then(d=>{IX=d;suggest($('sf'),$('q'),{all,pic,link,names,go:q=>'./?q='+encodeURIComponent(q),aff:()=>IX.affiliate_id});return start()}).then(()=>{if(location.hash&&!$('home').hidden)document.querySelector(location.hash)?.scrollIntoView()}).catch(()=>{$('list').hidden=true;say('โหลดรายการสินค้าไม่สำเร็จ','ลองรีเฟรชหน้านี้อีกครั้ง')});
+get(D+'index.json').then(d=>{IX=d;suggest($('sf'),$('q'),{all,pic,link,names,go:q=>'./?q='+encodeURIComponent(q),aff:()=>IX.affiliate_id});camera($('sf'),$('q'),byImage);return start()}).then(()=>{if(location.hash&&!$('home').hidden)document.querySelector(location.hash)?.scrollIntoView()}).catch(()=>{$('list').hidden=true;say('โหลดรายการสินค้าไม่สำเร็จ','ลองรีเฟรชหน้านี้อีกครั้ง')});
 </script>
 </body>
 </html>

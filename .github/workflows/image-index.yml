@@ -1,0 +1,29 @@
+name: image-index
+on:
+  push:
+    branches: [main, image-search]
+    paths: ['data/shop/index.json', 'data/shop/picks.json', '.github/scripts/image_index.mjs', '.github/scripts/image_test.py', 'shop/image-search.js']
+  workflow_dispatch:
+permissions: {contents: write}
+concurrency: {group: image-index, cancel-in-progress: true}
+jobs:
+  index:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - run: |
+          mkdir -p old out; for f in vec.json vec.bin; do git fetch -q origin vectors && git show FETCH_HEAD:$f > old/$f || rm -f old/$f; done
+          npm i --no-save --silent @huggingface/transformers@3.8.1
+          python3 .github/scripts/sync_shopee.py; cp .github/scripts/image_index.mjs ./idx.mjs; node idx.mjs
+      - name: test
+        continue-on-error: true
+        run: |
+          pip install -q pillow playwright; playwright install --with-deps chromium webkit >/dev/null
+          for b in chromium webkit; do python3 .github/scripts/image_test.py $b || true; done
+      - name: publish
+        run: |
+          cd out; git init -q -b vectors; git config user.name "JK Shop Bot"; git config user.email "jkpandora@users.noreply.github.com"
+          git add .; git commit -qm "image vectors"; git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" vectors

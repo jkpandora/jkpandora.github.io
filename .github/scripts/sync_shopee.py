@@ -45,7 +45,7 @@ def gift(src):
           ('จัดอันดับอย่างไร', 'เลือกสินค้าขายดีที่สุด 1 ชิ้นจากของขวัญแต่ละแบบในร้าน Jk-shop คะแนนรีวิว 4.5 ขึ้นไป ราคา 50-800 บาท แล้วเรียงตามยอดขาย ไม่ใช่การจัดอันดับของ Shopee')]
     ld = [{'@context': 'https://schema.org', '@type': 'ItemList', 'name': h1, 'url': url, 'numberOfItems': n, 'itemListElement': [{'@type': 'ListItem', 'position': i+1, 'name': f'{k} {p["name"]}'} for i, (k, _, p) in enumerate(G)]},
           {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': 'Jk-shop', 'item': B + 'shopee/'}, {'@type': 'ListItem', 'position': 2, 'name': h1, 'item': url}]}]
-    head = re.search(r'<header.*?</header>', src, re.S).group(0).replace('id="sf"', 'action="./"').replace('id="q"', 'name="q"')
+    head = re.search(r'<header.*?</header>', src, re.S).group(0).replace('id="sf"', 'action="./"').replace('id="q"', 'name="q"').replace('พิมพ์ชื่อ หรือแตะกล้องหาด้วยรูป', 'ค้นหาสินค้าทุกหมวด')
     foot = re.search(r'<footer.*?</footer>', src, re.S).group(0)
     links = ''.join(re.findall(r'<link (?!rel="canonical")[^>]*>', src))
     m = lambda k, v, a='property': f'<meta {a}="{k}" content="{e(v)}">'
