@@ -1,12 +1,12 @@
 {
- "updated_at": "2026-12-28T15:00:23+07:00",
+ "updated_at": "2026-12-28T15:30:27+07:00",
  "containers": {
   "running": 23,
   "total": 26
  },
  "restore_test": "PASS",
  "disk_pct": 42,
- "backup_age_h": 12,
+ "backup_age_h": 13,
  "issues": [],
  "departments": [
   {
@@ -3251,13 +3251,12 @@
   }
  ],
  "ai": {
-  "summary": "ระบบ Aetox VPS Ops ภาพรวมยังทำงานได้ดี คอนเทนเนอร์ส่วนใหญ่ขึ้นครบ รีสโตร์ผ่าน และดิสก์เหลือเยอะ แต่ยังมีบางคอนเทนเนอร์ล่มและ KPI หลายตัวที่ต้องติดตามต่อ",
+  "summary": "ระบบโดยรวมยังทำงานได้และ restore test ผ่าน แต่มี 3 containers หยุดและ KPI หลายรายการต้องติดตามต่อ",
   "highlights": [
-   "คอนเทนเนอร์ทำงาน 23/26 ตัว, การทดสอบกู้คืน (restore) ผ่าน, ดิสก์ใช้เพียง 42%",
-   "มี backup ล่าสุดอายุประมาณ 12 ชั่วโมง ไม่เจอปัญหาระดับวิกฤตในช่วงนี้",
-   "หลายแผนกมีสถานะ NEED_ACTION เช่น การจัดการ dialog ของ EA, สิทธิ์ GitHub backup และ pruning ฐานข้อมูล",
-   "Watchdog ยังตรวจไม่ครอบคลุม backup freshness, disk และ EA ค้าง — เป็นจุดที่ควรเสริม"
+   "Container ทำงาน 23/26",
+   "Restore test ผ่าน (PASS)",
+   "ดิสก์ใช้ 42% และ backup ล่าสุดอายุ 13 ชม."
   ],
-  "next": "ควรแก้ปัญหา container ที่ล่ม 3 ตัว และปิดรายการ NEED_ACTION/FAIL ที่ค้างอยู่ โดยเริ่มจาก EA ที่ค้าง dialog กับสิทธิ์ GitHub backup"
+  "next": "ควรเร่งแก้ container ที่หยุดและปิด KPI ที่ NEED_ACTION/FAIL ก่อนรอบถัดไป"
  }
 }
