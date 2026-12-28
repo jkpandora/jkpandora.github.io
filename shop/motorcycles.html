@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Kanit:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./shop.css?v=2">
-<link rel="stylesheet" href="./store.css?v=7">
+<link rel="stylesheet" href="./store.css?v=8">
 </head>
 <body class="store" data-c="motorcycles">
 <header class="hd"><div class="wrap hi">
@@ -31,12 +31,13 @@
 <footer class="ft"><div class="wrap"><div><b>Jk-shop</b><p>เว็บแนะนำสินค้าของเพจ Jk-shop ไม่ใช่เว็บของ Shopee การสั่งซื้อ ชำระเงิน และจัดส่งทำใน Shopee</p></div><div><p class="share"><a class="btn alt" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fjkpandora.github.io%2Fshop%2F" target="_blank" rel="noopener">แชร์ลง Facebook</a><a class="btn alt" href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Fjkpandora.github.io%2Fshop%2F" target="_blank" rel="noopener">แชร์ใน LINE</a></p></div>
 <p class="nt">ลิงก์สินค้าเป็นลิงก์ Affiliate ทางร้านอาจได้รับค่าคอมมิชชัน โดยราคาที่คุณจ่ายไม่เพิ่ม · ราคา ส่วนลด ยอดขาย และคะแนนอัปเดตวันละครั้ง โปรดเช็กหน้าสินค้าก่อนสั่งซื้อ · <a href="./privacy.html">นโยบายความเป็นส่วนตัว</a></p></div></footer>
 <script type="module">
+import{rank,suggest,shopeeSearch}from'./search.js?v=1';
 const $=id=>document.getElementById(id),fmt=n=>Number(n).toLocaleString('th-TH'),D='../data/shop/';
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const safe=u=>{try{return new URL(u).protocol==='https:'?u:''}catch{return''}};
 const get=u=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(r.status);return r.json()});
 const mem={},load=id=>mem[id]??=get(D+id+'.json').then(d=>d.items).catch(e=>{delete mem[id];throw e});
-let IX;const own=document.body.dataset.c,to=id=>IX.pages?'./'+id+'.html':'./?c='+id;
+let IX,ALL;const names=()=>Object.fromEntries(IX.cats.map(c=>[c.id,c.name])),all=()=>ALL??=Promise.allSettled([...IX.cats.map(c=>c.id),'deals','picks'].map(load)).then(r=>{const x=r.flatMap(v=>v.value||[]);if(!x.length){ALL=null;throw Error('empty')}return[...new Map(x.map(p=>[p.id,p])).values()]});const own=document.body.dataset.c,to=id=>IX.pages?'./'+id+'.html':'./?c='+id;
 const link=p=>safe(p.link)||'https://s.shopee.co.th/an_redir?'+new URLSearchParams({origin_link:`https://shopee.co.th/product/${p.shop}/${p.id}`,affiliate_id:IX.affiliate_id,sub_id:'jkshop'});
 const pic=(u,big)=>{const i=el('img');const f=safe(u);i.src=/^https:\/\/cf\.shopee\.co\.th\/file\/[\w-]+$/.test(f)&&!f.endsWith('_tn')?f+'_tn':f;i.alt='';i.loading='lazy';i.decoding='async';i.referrerPolicy='no-referrer';i.width=i.height=big?300:120;i.style.background='#e6eef7';i.onload=()=>{i.style.background=''};i.onerror=()=>{if(i.src!==f)i.src=f;else i.remove()};return i};
 function card(p,rank){
@@ -76,14 +77,16 @@ async function start(){
  if(old&&!q&&IX.pages&&['best','deals',...IX.cats.map(x=>x.id)].includes(old))return location.replace(to(old));
  if(!q&&!c)return home();
  if(q){$('q').value=q;ranked=false;list('ค้นหา "'+q+'"','กำลังค้นหาทุกหมวด');
-  const all=(await Promise.allSettled(['deals',...IX.cats.map(c=>c.id),'picks'].map(load))).flatMap(r=>r.value||[]),w=q.toLowerCase().split(/\s+/),names=Object.fromEntries(IX.cats.map(c=>[c.id,c.name]));
-  cur=[...new Map(all.map(p=>[p.id,p])).values()].filter(p=>{const n=(p.name+' '+(names[p.cat]||'')).toLowerCase();return w.every(x=>n.includes(x))});
-  $('ls').textContent='พบ '+cur.length+' ชิ้น';show();if(!cur.length)say('ไม่พบสินค้าที่ค้นหา','ลองใช้คำที่สั้นลง หรือเลือกหมวดหมู่ด้านบน');return}
+  const r=rank(await all(),q,names());cur=[...r.exact,...r.near];
+  if(!$('s').querySelector('[value=rel]')){const o=el('option','','ตรงที่สุด');o.value='rel';$('s').prepend(o)}$('s').value='rel';
+  $('ls').textContent=r.exact.length?'พบ '+r.exact.length+' ชิ้น'+(r.near.length?' และใกล้เคียง '+r.near.length+' ชิ้น':''):r.near.length?'ไม่มีชื่อที่ตรงทั้งหมด แสดงสินค้าใกล้เคียง '+r.near.length+' ชิ้น':'พบ 0 ชิ้น';show();
+  const m=el('a','btn more','ค้นหา "'+q+'" ต่อใน Shopee');m.href=shopeeSearch(q,IX.affiliate_id);m.target='_blank';m.rel='sponsored noopener';$('lg').after(m);
+  if(!cur.length)say('ยังไม่มีสินค้านี้ในร้าน','กดปุ่มด้านบนเพื่อค้นหาต่อใน Shopee ได้เลย');return}
  const m=c==='best'?{name:'ขายดีที่สุด'}:c==='deals'?{name:'ลดราคาวันนี้'}:IX.cats.find(x=>x.id===c);
  if(!m){$('home').hidden=true;return say('ไม่พบหมวดนี้','กลับไปหน้าแรกเพื่อเลือกหมวดอื่น')}
  list(m.name,'',c);cur=await load(c);if(own===c){ranked=c!=='deals';show();return}$('ls').textContent=(c==='deals'?'ลด 20% ขึ้นไป ':'ขายดี Top ')+cur.length+(c==='deals'?' ชิ้น':'');show();if(!cur.length)say('ยังไม่มีสินค้าในรายการนี้','รายการอัปเดตทุกวัน กลับมาดูใหม่ได้')}
 $('s').onchange=show;$('sf').onsubmit=e=>{e.preventDefault();const q=$('q').value.trim();location.href='./'+(q?'?q='+encodeURIComponent(q):'')};
-get(D+'index.json').then(d=>{IX=d;return start()}).then(()=>{if(location.hash&&!$('home').hidden)document.querySelector(location.hash)?.scrollIntoView()}).catch(()=>{$('list').hidden=true;say('โหลดรายการสินค้าไม่สำเร็จ','ลองรีเฟรชหน้านี้อีกครั้ง')});
+get(D+'index.json').then(d=>{IX=d;suggest($('sf'),$('q'),{all,pic,link,names,go:q=>'./?q='+encodeURIComponent(q),aff:()=>IX.affiliate_id});return start()}).then(()=>{if(location.hash&&!$('home').hidden)document.querySelector(location.hash)?.scrollIntoView()}).catch(()=>{$('list').hidden=true;say('โหลดรายการสินค้าไม่สำเร็จ','ลองรีเฟรชหน้านี้อีกครั้ง')});
 </script>
 </body>
 </html>
