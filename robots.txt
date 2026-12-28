@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
 Sitemap: https://jkpandora.github.io/sitemap.xml
+Sitemap: https://jkpandora.github.io/sitemap-shopee.xml

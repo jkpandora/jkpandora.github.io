@@ -1,0 +1,27 @@
+name: sync-shopee
+on:
+  push:
+    branches: [main]
+    paths: ['shop/**', 'data/shop/**', '.github/scripts/sync_shopee.py']
+  workflow_dispatch:
+permissions: {contents: write, pages: write}
+concurrency: {group: sync-shopee, cancel-in-progress: false}
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main}
+      - run: |
+          git config user.name "JK Shop Bot"; git config user.email "jkpandora@users.noreply.github.com"
+          for i in 1 2 3 4 5; do
+            git fetch -q origin main; git reset -q --hard origin/main
+            python3 .github/scripts/sync_shopee.py; git add shopee sitemap-shopee.xml
+            git diff --cached --quiet && echo same && exit 0
+            git commit -qm "shop: sync shopee pages"
+            if git push -q origin HEAD:main; then gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" >/dev/null || echo "::warning::pages build"; exit 0; fi
+            sleep 4
+          done; exit 1

@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Kanit:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./shop.css?v=2">
-<link rel="stylesheet" href="./store.css?v=8">
+<link rel="stylesheet" href="./store.css?v=9">
 </head>
 <body class="store" data-c="travel">
 <header class="hd"><div class="wrap hi">
@@ -42,7 +42,7 @@ const link=p=>safe(p.link)||'https://s.shopee.co.th/an_redir?'+new URLSearchPara
 const pic=(u,big)=>{const i=el('img');const f=safe(u);i.src=/^https:\/\/cf\.shopee\.co\.th\/file\/[\w-]+$/.test(f)&&!f.endsWith('_tn')?f+'_tn':f;i.alt='';i.loading='lazy';i.decoding='async';i.referrerPolicy='no-referrer';i.width=i.height=big?300:120;i.style.background='#e6eef7';i.onload=()=>{i.style.background=''};i.onerror=()=>{if(i.src!==f)i.src=f;else i.remove()};return i};
 function card(p,rank){
  const a=el('a','it');a.href=link(p);a.target='_blank';a.rel='sponsored noopener';
- const ph=el('div','ph');ph.append(pic(p.image,1));if(rank)ph.append(el('b','rk'+(rank<4?' t':''),rank));if(p.off)ph.append(el('b','of','-'+p.off+'%'));
+ const ph=el('div','ph');const im=pic(p.image,1);im.alt=p.name;ph.append(im);if(rank)ph.append(el('b','rk'+(rank<4?' t':''),rank));if(p.off)ph.append(el('b','of','-'+p.off+'%'));
  const b=el('div','b');b.append(el('h3','',p.name));
  const pr=el('div','pl');pr.append(el('span','pr',p.price?'฿'+fmt(p.price):'ดูราคาล่าสุด'));if(p.was)pr.append(el('s','','฿'+fmt(p.was)));b.append(pr);
  b.append(el('div','mt',[p.rating?'★ '+Math.floor(p.rating*100+1e-6)/100:'',p.sales?'ขายแล้ว '+fmt(p.sales):''].filter(Boolean).join(' · ')));
