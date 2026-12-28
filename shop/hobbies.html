@@ -38,7 +38,7 @@ const get=u=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(r.status)
 const mem={},load=id=>mem[id]??=get(D+id+'.json').then(d=>d.items).catch(e=>{delete mem[id];throw e});
 let IX;const own=document.body.dataset.c,to=id=>IX.pages?'./'+id+'.html':'./?c='+id;
 const link=p=>safe(p.link)||'https://s.shopee.co.th/an_redir?'+new URLSearchParams({origin_link:`https://shopee.co.th/product/${p.shop}/${p.id}`,affiliate_id:IX.affiliate_id,sub_id:'jkshop'});
-const pic=(u,big)=>{const i=el('img');i.src=safe(u);i.alt='';i.loading='lazy';i.decoding='async';i.referrerPolicy='no-referrer';i.width=i.height=big?300:120;i.onerror=()=>i.remove();return i};
+const pic=(u,big)=>{const i=el('img');const f=safe(u);i.src=/^https:\/\/cf\.shopee\.co\.th\/file\/[\w-]+$/.test(f)&&!f.endsWith('_tn')?f+'_tn':f;i.alt='';i.loading='lazy';i.decoding='async';i.referrerPolicy='no-referrer';i.width=i.height=big?300:120;i.style.background='#e6eef7';i.onload=()=>{i.style.background=''};i.onerror=()=>{if(i.src!==f)i.src=f;else i.remove()};return i};
 function card(p,rank){
  const a=el('a','it');a.href=link(p);a.target='_blank';a.rel='sponsored noopener';
  const ph=el('div','ph');ph.append(pic(p.image,1));if(rank)ph.append(el('b','rk'+(rank<4?' t':''),rank));if(p.off)ph.append(el('b','of','-'+p.off+'%'));
