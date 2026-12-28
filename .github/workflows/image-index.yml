@@ -21,8 +21,8 @@ jobs:
       - name: test
         continue-on-error: true
         run: |
-          pip install -q pillow playwright; playwright install --with-deps chromium webkit >/dev/null
-          for b in chromium webkit; do python3 .github/scripts/image_test.py $b || true; done
+          pip install -q pillow playwright; playwright install --with-deps chromium webkit > /dev/null 2> out/install.log || true
+          for b in chromium webkit; do timeout 600 python3 .github/scripts/image_test.py $b > out/$b.log 2>&1 || true; done
       - name: publish
         run: |
           cd out; git init -q -b vectors; git config user.name "JK Shop Bot"; git config user.email "jkpandora@users.noreply.github.com"
