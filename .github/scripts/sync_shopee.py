@@ -53,7 +53,7 @@ def gift(src):
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{n} อันดับของขวัญปีใหม่ 2027 จับฉลาก งบ {lo:,.0f}-{hi:,.0f} บาท | Jk-shop</title>
 {m('description', desc, 'name')}
 <link rel="canonical" href="{url}">
@@ -70,6 +70,7 @@ def gift(src):
 <section><h2>คำถามที่พบบ่อย</h2>{''.join(f'<h3>{e(q)}</h3><p>{e(a)}</p>' for q, a in qa)}</section>
 <p><a class="btn" href="./">ดูสินค้าขายดีทุกหมวด</a></p></main>
 {foot}
+<script type="module">import{{shell}}from'./app.js?v=1';shell()</script>
 </body>
 </html>
 '''

@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!--seo--><title>รองเท้าผู้ชายขายดีใน Shopee 100 อันดับ ธ.ค. 2569 | Jk-shop</title>
 <meta name="description" content="รวมรองเท้าผู้ชาย 100 ชิ้น คะแนนรีวิว 4.5 ขึ้นไป ราคา ฿23–฿2,150 พร้อมวิธีเลือกซื้อและราคากลาง อัปเดต 28 ธ.ค. 2569">
 <link rel="canonical" href="https://jkpandora.github.io/shop/men-shoes.html">
@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Kanit:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./shop.css?v=2">
-<link rel="stylesheet" href="./store.css?v=9">
+<link rel="stylesheet" href="./store.css?v=10">
 </head>
 <body class="store" data-c="men-shoes">
 <header class="hd"><div class="wrap hi">
@@ -33,6 +33,7 @@
 <p class="nt">ลิงก์สินค้าเป็นลิงก์ Affiliate ทางร้านอาจได้รับค่าคอมมิชชัน โดยราคาที่คุณจ่ายไม่เพิ่ม · ราคา ส่วนลด ยอดขาย และคะแนนอัปเดตวันละครั้ง โปรดเช็กหน้าสินค้าก่อนสั่งซื้อ · <a href="./privacy.html">นโยบายความเป็นส่วนตัว</a></p></div></footer>
 <script type="module">
 import{rank,suggest,shopeeSearch}from'./search.js?v=1';
+import{shell,heart,seen,slides,feed,saved}from'./app.js?v=1';
 const $=id=>document.getElementById(id),fmt=n=>Number(n).toLocaleString('th-TH'),D='../data/shop/';
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const safe=u=>{try{return new URL(u).protocol==='https:'?u:''}catch{return''}};
@@ -43,7 +44,7 @@ const link=p=>safe(p.link)||'https://s.shopee.co.th/an_redir?'+new URLSearchPara
 const pic=(u,big)=>{const i=el('img');const f=safe(u);i.src=/^https:\/\/cf\.shopee\.co\.th\/file\/[\w-]+$/.test(f)&&!f.endsWith('_tn')?f+'_tn':f;i.alt='';i.loading='lazy';i.decoding='async';i.referrerPolicy='no-referrer';i.width=i.height=big?300:120;i.style.background='#e6eef7';i.onload=()=>{i.style.background=''};i.onerror=()=>{if(i.src!==f)i.src=f;else i.remove()};return i};
 function card(p,rank){
  const a=el('a','it');a.href=link(p);a.target='_blank';a.rel='sponsored noopener';
- const ph=el('div','ph');const im=pic(p.image,1);im.alt=p.name;ph.append(im);if(rank)ph.append(el('b','rk'+(rank<4?' t':''),rank));if(p.off)ph.append(el('b','of','-'+p.off+'%'));
+ const ph=el('div','ph');const im=pic(p.image,1);im.alt=p.name;ph.append(im);if(rank)ph.append(el('b','rk'+(rank<4?' t':''),rank));if(p.off)ph.append(el('b','of','-'+p.off+'%'));ph.append(heart(p));a.addEventListener('click',()=>seen(p.cat));
  const b=el('div','b');b.append(el('h3','',p.name));
  const pr=el('div','pl');pr.append(el('span','pr',p.price?'฿'+fmt(p.price):'ดูราคาล่าสุด'));if(p.was)pr.append(el('s','','฿'+fmt(p.was)));b.append(pr);
  b.append(el('div','mt',[p.rating?'★ '+Math.floor(p.rating*100+1e-6)/100:'',p.sales?'ขายแล้ว '+fmt(p.sales):''].filter(Boolean).join(' · ')));
@@ -59,8 +60,9 @@ function home(){
  $('cats').replaceChildren(...IX.cats.map(cat));
  $('du').textContent='ลด 20% ขึ้นไป ราคาเมื่อ '+new Date(IX.updated_at).toLocaleString('th-TH',{timeZone:'Asia/Bangkok',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+' น.';
  if(!$('bestg').children.length)bones($('bestg'),10);load('best').then(x=>fill($('bestg'),x.slice(0,10),1)).catch(()=>$('best').remove());
- $('rows').replaceChildren(...IX.cats.map(c=>{const s=el('section','wrap pn'),h=el('div','hh'),r=el('div','row'),m=el('a','','ดูทั้งหมด');m.href=to(c.id);h.append(el('h2','',c.name),el('p','','Top '+c.count),m);r.dataset.src=c.id;bones(r,5);s.append(h,r);return s}));
+ $('rows').replaceChildren(...IX.cats.slice(0,6).map(c=>{const s=el('section','wrap pn'),h=el('div','hh'),r=el('div','row'),m=el('a','','ดูทั้งหมด');m.href=to(c.id);h.append(el('h2','',c.name),el('p','','Top '+c.count),m);r.dataset.src=c.id;bones(r,5);s.append(h,r);return s}));
  document.querySelectorAll('.row[data-src]').forEach(r=>{if(!r.children.length)bones(r,5);near.observe(r)});
+ slides($('sl'));all().then(x=>feed($('fdg'),$('fdm'),x,p=>card(p))).catch(()=>$('fd')?.remove());
  get('../data/shop.json').then(d=>{const x=(d.items||[]).filter(p=>safe(p.post_url)&&safe(p.link)).slice(0,10);if(x.length){$('page').hidden=false;fill($('pager'),x)}}).catch(()=>{});
  const st=$('st'),hr=$('hero');hr.classList.add('play');new IntersectionObserver(e=>hr.classList.toggle('off',!e[0].isIntersecting)).observe(hr);
  if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
@@ -76,6 +78,8 @@ function list(t,sub,active){
 async function start(){
  const u=new URLSearchParams(location.search),old=u.get('c'),c=old||own,q=(u.get('q')||'').trim();
  if(old&&!q&&IX.pages&&['best','deals',...IX.cats.map(x=>x.id)].includes(old))return location.replace(to(old));
+ if(u.get('list')){shell('list');$('home').hidden=true;$('list').hidden=false;$('guide').hidden=true;$('chips').hidden=true;$('s').parentElement.hidden=true;$('lt').textContent='รายการที่อยากซื้อ';document.title='รายการที่อยากซื้อ | Jk-shop';$('lg').before(el('p','ln','กดซื้อทีละชิ้น ชำระเงินและจัดส่งใน Shopee ราคาจริงดูที่หน้าสินค้า'));return saved($('lg'),$('ls'),say,{all,card:p=>card(p)})}
+ shell(q?'':c||'home');if(c&&!['best','deals'].includes(c))seen(c);
  if(!q&&!c)return home();
  if(q){$('q').value=q;ranked=false;list('ค้นหา "'+q+'"','กำลังค้นหาทุกหมวด');
   const r=rank(await all(),q,names());cur=[...r.exact,...r.near];
