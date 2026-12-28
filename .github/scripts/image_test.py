@@ -22,3 +22,4 @@ with sync_playwright() as p:
         res.append({'rank':r,'top':g.evaluate("document.getElementById('lg').dataset.top"),'sec':round(time.time()-t,1),'kind':'phone' if i%2 else 'crop'})
     g.screenshot(path=f'out/{sys.argv[1]}.jpg',type='jpeg',quality=60);b.close()
 srv.kill();o={'browser':sys.argv[1],'n':len(res),'top1':sum(x.get('rank')==1 for x in res),'top5':sum(x.get('rank',0)>0 for x in res),'res':res,'log':log[:8]};json.dump(o,open(f'out/test-{sys.argv[1]}.json','w'),ensure_ascii=False,indent=1);print(json.dumps(o,ensure_ascii=False))
+# 1798439812
