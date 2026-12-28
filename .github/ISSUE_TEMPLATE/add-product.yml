@@ -1,0 +1,21 @@
+name: เพิ่มสินค้า Jk-shop
+description: กรอกแล้วกดส่ง สินค้าจะขึ้นหมวด "Jk เลือกเอง" เอง (เฉพาะเจ้าของร้าน)
+title: "เพิ่มสินค้า"
+body:
+  - type: input
+    id: link
+    attributes: {label: ลิงก์สินค้า, placeholder: "https://s.shopee.co.th/..."}
+    validations: {required: true}
+  - type: input
+    id: name
+    attributes: {label: ชื่อสินค้า, placeholder: "โคมไฟสปอตไลท์ LED ปักดิน"}
+    validations: {required: true}
+  - type: input
+    id: price
+    attributes: {label: ราคา, description: "ตัวเลขอย่างเดียว ไม่ใส่ก็ได้", placeholder: "176"}
+  - type: input
+    id: kw
+    attributes: {label: คำค้นเพิ่มเติม, description: "คำที่ลูกค้าอาจพิมพ์หา ไม่ใส่ก็ได้", placeholder: "ไฟต้นไม้ ไฟสนาม"}
+  - type: textarea
+    id: image
+    attributes: {label: รูปสินค้า, description: "แตะที่ช่องแล้วแนบรูป JPG หรือ PNG 1 รูป"}
