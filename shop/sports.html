@@ -43,7 +43,7 @@ function card(p,rank){
  const a=el('a','it');a.href=link(p);a.target='_blank';a.rel='sponsored noopener';
  const ph=el('div','ph');ph.append(pic(p.image,1));if(rank)ph.append(el('b','rk'+(rank<4?' t':''),rank));if(p.off)ph.append(el('b','of','-'+p.off+'%'));
  const b=el('div','b');b.append(el('h3','',p.name));
- const pr=el('div','pl');pr.append(el('span','pr','฿'+fmt(p.price)));if(p.was)pr.append(el('s','','฿'+fmt(p.was)));b.append(pr);
+ const pr=el('div','pl');pr.append(el('span','pr',p.price?'฿'+fmt(p.price):'ดูราคาล่าสุด'));if(p.was)pr.append(el('s','','฿'+fmt(p.was)));b.append(pr);
  b.append(el('div','mt',[p.rating?'★ '+Math.floor(p.rating*100+1e-6)/100:'',p.sales?'ขายแล้ว '+fmt(p.sales):''].filter(Boolean).join(' · ')));
  if(p.mall)b.append(el('span','ml','ร้านทางการ'));
  b.append(el('span','go','ซื้อใน Shopee'));a.append(ph,b);return a}
@@ -76,7 +76,7 @@ async function start(){
  if(old&&!q&&IX.pages&&['best','deals',...IX.cats.map(x=>x.id)].includes(old))return location.replace(to(old));
  if(!q&&!c)return home();
  if(q){$('q').value=q;ranked=false;list('ค้นหา "'+q+'"','กำลังค้นหาทุกหมวด');
-  const all=(await Promise.allSettled(['deals',...IX.cats.map(c=>c.id)].map(load))).flatMap(r=>r.value||[]),w=q.toLowerCase().split(/\s+/),names=Object.fromEntries(IX.cats.map(c=>[c.id,c.name]));
+  const all=(await Promise.allSettled(['deals',...IX.cats.map(c=>c.id),'picks'].map(load))).flatMap(r=>r.value||[]),w=q.toLowerCase().split(/\s+/),names=Object.fromEntries(IX.cats.map(c=>[c.id,c.name]));
   cur=[...new Map(all.map(p=>[p.id,p])).values()].filter(p=>{const n=(p.name+' '+(names[p.cat]||'')).toLowerCase();return w.every(x=>n.includes(x))});
   $('ls').textContent='พบ '+cur.length+' ชิ้น';show();if(!cur.length)say('ไม่พบสินค้าที่ค้นหา','ลองใช้คำที่สั้นลง หรือเลือกหมวดหมู่ด้านบน');return}
  const m=c==='best'?{name:'ขายดีที่สุด'}:c==='deals'?{name:'ลดราคาวันนี้'}:IX.cats.find(x=>x.id===c);
