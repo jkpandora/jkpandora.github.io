@@ -12,8 +12,9 @@ def og(s, url, img='share.jpg'):
     return re.sub(r'<meta property="og:url" content="[^"]*">', f'<meta property="og:url" content="{url}">\n<meta property="og:image" content="{B}shopee/{img}"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">', s, count=1)
 
 # (ชนิด, หมวด, คำที่ต้องมี, คำที่ต้องไม่มี, เหมาะกับใคร)
+BLOCK = {'40013607777'}  # ลายโลโก้สโมสรฟุตบอล ยืนยันลิขสิทธิ์ไม่ได้
 GIFTS = [
- ('กระบอกน้ำเก็บความเย็น', ['home'], r'กระบอกน้ำเก็บ|แก้วเก็บ', r'ฝา|หลอด', 'ใช้ได้ทุกวัน เหมาะกับจับฉลากที่ทำงานเพราะให้ได้ทุกเพศทุกวัย'),
+ ('แก้วน้ำเก็บความเย็น', ['home'], r'แก้วน้ำสุญญากาศ|กระบอกน้ำเก็บ|แก้วเก็บ', r'กระเป๋า|ถุงใส่', 'ใช้ได้ทุกวัน เหมาะกับจับฉลากที่ทำงานเพราะให้ได้ทุกเพศทุกวัย'),
  ('ผ้าห่ม', ['home'], r'ผ้าห่ม', r'ปลอก|หมอน', 'เข้ากับอากาศช่วงปีใหม่ เหมาะกับพ่อแม่ ญาติผู้ใหญ่ หรือคนนั่งห้องแอร์'),
  ('น้ำหอม', ['beauty'], r'น้ำหอม|perfume', r'สเปรย์ปรับ|ซักผ้า|ผ้านุ่ม', 'เหมาะกับแฟนหรือเพื่อนสนิทที่พอรู้กลิ่นที่ชอบ เลือกกลิ่นอ่อนไว้ก่อนถ้าไม่แน่ใจ'),
  ('พัดลมพกพา', ['mobile', 'appliances'], r'พัดลมพกพา', r'^$', 'เหมาะกับคนเดินทางหรือทำงานกลางแจ้ง พกใส่กระเป๋าได้'),
@@ -28,7 +29,7 @@ def pick():
     out, used = [], set()
     for kind, cats, yes, no, why in GIFTS:
         c = [p for n in cats if os.path.exists(f'data/shop/{n}.json') for p in load(n)['items']
-             if re.search(yes, p['name'], re.I) and not re.search(no, p['name'], re.I) and (p.get('rating') or 0) >= 4.5 and 50 <= p['price'] <= 800 and p['id'] not in used]
+             if re.search(yes, p['name'], re.I) and not re.search(no, p['name'], re.I) and (p.get('rating') or 0) >= 4.5 and 50 <= p['price'] <= 800 and p['id'] not in used | BLOCK]
         if c: p = max(c, key=lambda p: p['sales']); used.add(p['id']); out.append((kind, why, p))
     return sorted(out, key=lambda x: -x[2]['sales'])
 
