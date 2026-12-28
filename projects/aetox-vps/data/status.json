@@ -1,14 +1,134 @@
 {
- "updated_at": "2026-12-29T05:00:25+07:00",
+ "updated_at": "2026-12-29T05:30:27+07:00",
  "containers": {
   "running": 23,
   "total": 26
  },
  "restore_test": "PASS",
  "disk_pct": 41,
- "backup_age_h": 2,
+ "backup_age_h": 3,
  "issues": [],
  "departments": [
+  {
+   "no": 1,
+   "name": "Argon Core Analyst",
+   "status": "NEED_ACTION",
+   "note": "PASS"
+  },
+  {
+   "no": 2,
+   "name": "Chief Orchestrator",
+   "status": "NEED_ACTION",
+   "note": "PASS"
+  },
+  {
+   "no": 3,
+   "name": "Context & Memory Architect",
+   "status": "NEED_ACTION",
+   "note": "PASS"
+  },
+  {
+   "no": 4,
+   "name": "Master QA & Spec Validator",
+   "status": "NEED_ACTION",
+   "note": "PASS"
+  },
+  {
+   "no": 5,
+   "name": "Linux VPS & SSH Commander",
+   "status": "FAIL",
+   "note": "PASS"
+  },
+  {
+   "no": 6,
+   "name": "Docker & Coolify Architect",
+   "status": "NEED_ACTION",
+   "note": "NEED_ACTION"
+  },
+  {
+   "no": 7,
+   "name": "Database & Storage Admin",
+   "status": "NEED_ACTION",
+   "note": "NEED_ACTION"
+  },
+  {
+   "no": 8,
+   "name": "Security & Credential Guardian",
+   "status": "NEED_ACTION",
+   "note": "PASS"
+  },
+  {
+   "no": 9,
+   "name": "n8n Workflow Master",
+   "status": "FAIL",
+   "note": "NEED_ACTION"
+  },
+  {
+   "no": 10,
+   "name": "Webhook & Messaging Specialist",
+   "status": "NEED_ACTION",
+   "note": "NEED_ACTION"
+  },
+  {
+   "no": 11,
+   "name": "LLM & Prompt Routing Engineer",
+   "status": "NEED_ACTION",
+   "note": "PASS"
+  },
+  {
+   "no": 12,
+   "name": "Error Recovery & Watchdog",
+   "status": "NEED_ACTION",
+   "note": "NEED_ACTION"
+  },
+  {
+   "no": 13,
+   "name": "SMC & Market Structure",
+   "status": "NEED_ACTION",
+   "note": "PASS"
+  },
+  {
+   "no": 14,
+   "name": "MQL5/Pine Developer",
+   "status": "NEED_ACTION",
+   "note": "PASS"
+  },
+  {
+   "no": 15,
+   "name": "Market Data & Signal Pipeline",
+   "status": "NEED_ACTION",
+   "note": "PASS"
+  },
+  {
+   "no": 16,
+   "name": "Risk & Execution Auditor",
+   "status": "NEED_ACTION",
+   "note": "NEED_ACTION"
+  },
+  {
+   "no": 17,
+   "name": "Git & GitHub Backup Automator",
+   "status": "NEED_ACTION",
+   "note": "PASS"
+  },
+  {
+   "no": 18,
+   "name": "Open Notebook & Knowledge Curator",
+   "status": "NEED_ACTION",
+   "note": "PASS"
+  },
+  {
+   "no": 19,
+   "name": "Script & Tooling Developer",
+   "status": "NEED_ACTION",
+   "note": "NEED_ACTION"
+  },
+  {
+   "no": 20,
+   "name": "Dashboard & Reporting",
+   "status": "NEED_ACTION",
+   "note": "NEED_ACTION"
+  },
   {
    "no": 1,
    "name": "receptionist",
@@ -3251,13 +3371,13 @@
   }
  ],
  "ai": {
-  "summary": "ระบบโดยรวมยังทำงานส่วนใหญ่ มีคอนเทนเนอร์ออนไลน์ 23/26 และผลทดสอบ restore ผ่าน แต่ยังมี KPI หลายรายการที่ต้องดำเนินการต่อและบางรายการ FAIL",
+  "summary": "ระบบโดยรวมยังทำงานได้ 23 จาก 26 คอนเทนเนอร์, restore test ผ่าน, ดิสก์ใช้ 41% และ backup ล่าสุด 3 ชม. ก่อนหน้า; แม้ตัวตรวจหลักไม่พบ issue แต่ KPI หลายรายการยังต้องดำเนินการต่อ",
   "highlights": [
-   "คอนเทนเนอร์ออนไลน์ 23/26 และ restore test ผ่าน",
-   "ดิสก์ใช้ 41% และ backup ล่าสุดอายุประมาณ 2 ชั่วโมง",
-   "KPI หลายแผนกเป็น NEED_ACTION และมี FAIL ด้าน backup, EA, ความปลอดภัย และเอกสาร",
-   "health check หลักไม่พบ issue เร่งด่วน แต่ต้องติดตามรายการที่ค้างเพื่อปิดงานให้ครบ"
+   "คอนเทนเนอร์ส่วนใหญ่ทำงานปกติ 23/26",
+   "Restore test ผ่าน และมี backup ล่าสุดภายใน 3 ชม.",
+   "พื้นที่ดิสก์ยังอยู่ในเกณฑ์ใช้งานได้ (41%)",
+   "พบรายการ KPI ที่เป็น FAIL/NEED_ACTION หลายจุด ควรจัดลำดับแก้ไข"
   ],
-  "next": "ควรตรวจและกู้คอนเทนเนอร์ที่หยุด 3 ตัว พร้อมจัดลำดับแก้ KPI ที่ FAIL ก่อนรายงานรอบถัดไป"
+  "next": "ควรเร่งตรวจ 3 คอนเทนเนอร์ที่หยุดทำงาน และปิดรายการ KPI ที่ FAIL/NEED_ACTION ก่อนรอบถัดไป"
  }
 }
