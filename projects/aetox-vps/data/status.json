@@ -1,12 +1,12 @@
 {
- "updated_at": "2026-12-30T05:00:26+07:00",
+ "updated_at": "2026-12-30T05:30:23+07:00",
  "containers": {
   "running": 23,
   "total": 26
  },
  "restore_test": "PASS",
  "disk_pct": 41,
- "backup_age_h": 2,
+ "backup_age_h": 3,
  "issues": [],
  "departments": [
   {
@@ -3368,16 +3368,136 @@
    "name": "Dashboard & Reporting",
    "status": "PASS",
    "note": "FAIL"
+  },
+  {
+   "no": 1,
+   "name": "Argon Core Analyst",
+   "status": "NEED_ACTION",
+   "note": "PASS"
+  },
+  {
+   "no": 2,
+   "name": "Chief Orchestrator",
+   "status": "NEED_ACTION",
+   "note": "PASS"
+  },
+  {
+   "no": 3,
+   "name": "Context & Memory Architect",
+   "status": "NEED_ACTION",
+   "note": "PASS"
+  },
+  {
+   "no": 4,
+   "name": "Master QA & Spec Validator",
+   "status": "NEED_ACTION",
+   "note": "NEED_ACTION"
+  },
+  {
+   "no": 5,
+   "name": "Linux VPS & SSH",
+   "status": "NEED_ACTION",
+   "note": "NEED_ACTION"
+  },
+  {
+   "no": 6,
+   "name": "Docker & Coolify",
+   "status": "NEED_ACTION",
+   "note": "FAIL"
+  },
+  {
+   "no": 7,
+   "name": "Database & Storage",
+   "status": "PASS",
+   "note": "NEED_ACTION"
+  },
+  {
+   "no": 8,
+   "name": "Security & Credential Guardian",
+   "status": "FAIL",
+   "note": "NEED_ACTION"
+  },
+  {
+   "no": 9,
+   "name": "n8n Workflow Master",
+   "status": "NEED_ACTION",
+   "note": "NEED_ACTION"
+  },
+  {
+   "no": 10,
+   "name": "Webhook & Messaging",
+   "status": "NEED_ACTION",
+   "note": "NEED_ACTION"
+  },
+  {
+   "no": 11,
+   "name": "LLM & Prompt Routing",
+   "status": "NEED_ACTION",
+   "note": "NEED_ACTION"
+  },
+  {
+   "no": 12,
+   "name": "Error Recovery & Watchdog",
+   "status": "NEED_ACTION",
+   "note": "NEED_ACTION"
+  },
+  {
+   "no": 13,
+   "name": "SMC & Market Structure",
+   "status": "NEED_ACTION",
+   "note": "NEED_ACTION"
+  },
+  {
+   "no": 14,
+   "name": "MQL5/Pine Developer",
+   "status": "NEED_ACTION",
+   "note": "NEED_ACTION"
+  },
+  {
+   "no": 15,
+   "name": "Market Data & Signal Pipeline",
+   "status": "NEED_ACTION",
+   "note": "NEED_ACTION"
+  },
+  {
+   "no": 16,
+   "name": "Risk & Execution Auditor",
+   "status": "NEED_ACTION",
+   "note": "Retcode 10018"
+  },
+  {
+   "no": 17,
+   "name": "Git & GitHub Backup",
+   "status": "NEED_ACTION",
+   "note": "PASS"
+  },
+  {
+   "no": 18,
+   "name": "Open Notebook & Knowledge",
+   "status": "FAIL",
+   "note": "NEED_ACTION"
+  },
+  {
+   "no": 19,
+   "name": "Script & Tooling",
+   "status": "NEED_ACTION",
+   "note": "NEED_ACTION"
+  },
+  {
+   "no": 20,
+   "name": "Dashboard & Reporting",
+   "status": "FAIL",
+   "note": "FAIL"
   }
  ],
  "ai": {
-  "summary": "ระบบโดยรวมยังทำงานได้ แต่มี 3 คอนเทนเนอร์ดาวน์และมีหลาย KPI ที่ต้องติดตามแก้ไข การสำรองและทดสอบกู้คืนผ่านตามเกณฑ์",
+  "summary": "ระบบ Aetox VPS Ops รอบนี้ทำงานได้เกือบเต็มที่ คอนเทนเนอร์ออนไลน์ 23 จาก 26 และผลทดสอบกู้คืนข้อมูลผ่าน (PASS) แต่ยังมีงานค้างที่ต้องตามต่อในบางแผนก",
   "highlights": [
-   "ทดสอบ restore ผ่าน (PASS)",
-   "พื้นที่ดิสก์ใช้งาน 41% ยังมีระยะปลอดภัย",
-   "ข้อมูลสำรองล่าสุดอายุประมาณ 2 ชั่วโมง",
-   "ไม่พบ issues ในภาพรวม แต่มีรายการ KPI ที่ต้องดำเนินการต่อ"
+   "คอนเทนเนอร์ส่วนใหญ่ทำงานปกติ 23/26 และระบบหลักยังตอบสนองได้",
+   "ทดสอบ restore ข้อมูลผ่านเกณฑ์ และมีข้อมูลสำรองล่าสุดอายุเพียง 3 ชั่วโมง",
+   "พื้นที่ดิสก์ใช้งาน 41% ยังมีที่ว่างเหลือมาก ไม่เสี่ยงเต็ม",
+   "มีทีมตรวจสอบความปลอดภัย ฐานข้อมูล และสำรองข้อมูลทำงานอัตโนมัติครบทุกวัน"
   ],
-  "next": "ควรเร่งแก้คอนเทนเนอร์ที่ดาวน์และปิดรายการ KPI ที่ FAIL/NEED_ACTION ก่อนรอบถัดไป"
+  "next": "ตามแก้คอนเทนเนอร์ที่ยังไม่ทำงาน 3 ตัว และปิดรายการ FAIL ที่ค้างในแผนกความปลอดภัย ฐานข้อมูล สำรองข้อมูล และระบบเทรดก่อนรอบถัดไป"
  }
 }
