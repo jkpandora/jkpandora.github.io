@@ -1,12 +1,12 @@
 {
- "updated_at": "2026-12-30T09:00:27+07:00",
+ "updated_at": "2026-12-30T09:30:28+07:00",
  "containers": {
   "running": 23,
   "total": 26
  },
  "restore_test": "PASS",
  "disk_pct": 41,
- "backup_age_h": 6,
+ "backup_age_h": 7,
  "issues": [],
  "departments": [
   {
@@ -3491,12 +3491,13 @@
   }
  ],
  "ai": {
-  "summary": "ระบบโดยรวมยังทำงานได้ แต่มี 3 คอนเทนเนอร์หยุดและหลาย KPI ต้องติดตาม โดยเฉพาะ backup/GitHub งานเทรด และ security",
+  "summary": "ระบบโดยรวมยังทำงานได้ดี แต่มี container ล่ม 3 ตัว และมีหลาย KPI ที่ต้องติดตามต่อเพื่อให้สถานะกลับมาครบ 100%",
   "highlights": [
-   "คอนเทนเนอร์ทำงาน 23/26, restore test ผ่าน, พื้นที่ดิสก์ใช้ 41%",
-   "Backup ล่าสุดอายุ 6 ชั่วโมง และไม่มี issue ที่ระบบรายงาน",
-   "พบ FAIL/NEED_ACTION หลายด้าน เช่น GitHub backup, EA/MT5, n8n runners และ security"
+   "container ทำงาน 23 จาก 26 ตัว",
+   "ทดสอบ restore ผ่าน (PASS)",
+   "พื้นที่ดิสก์ใช้งาน 41% และ backup ล่าสุดอายุ 7 ชั่วโมง",
+   "ไม่พบ issue ที่ระบบรายงานเพิ่มเติมในรอบนี้"
   ],
-  "next": "ควรเร่งแก้คอนเทนเนอร์ที่หยุดและปิด FAIL ด้าน backup/GitHub กับ EA/MT5 ก่อนตรวจรอบถัดไป"
+  "next": "ควรตรวจและกู้ container ที่ล่ม 3 ตัว พร้อมปิดรายการ KPI ที่ยัง NEED_ACTION/FAIL ก่อนรอบตรวจถัดไป"
  }
 }
