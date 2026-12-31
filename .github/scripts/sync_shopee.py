@@ -73,7 +73,7 @@ def gift(src):
 <title>{n} อันดับของขวัญปีใหม่ 2027 จับฉลาก งบ {lo:,.0f}-{hi:,.0f} บาท | Jk-shop</title>
 {m('description', desc, 'name')}
 <link rel="canonical" href="{url}">
-{m('og:type','article')}{m('og:site_name','Jk-shop')}{m('og:locale','th_TH')}{m('og:title',h1)}{m('og:description',desc)}{m('og:url',url)}{m('og:image',B+'shop/gift.jpg')}{m('og:image:type','image/jpeg')}{m('og:image:width','1200')}{m('og:image:height','630')}{m('twitter:card','summary_large_image','name')}
+{m('og:type','article')}{m('og:site_name','Jk-shop')}{m('og:locale','th_TH')}{m('og:title',h1)}{m('og:description',desc)}{m('og:url',url)}{m('og:image',B+'shop/gift.jpg?v=2')}{m('og:image:type','image/jpeg')}{m('og:image:width','1200')}{m('og:image:height','630')}{m('twitter:card','summary_large_image','name')}
 {links}
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False).replace('<', chr(92)+'u003c')}</script>
 <style>.gl10{{list-style:none;margin:18px 0;padding:0;display:grid;gap:14px}}.gf{{display:grid;grid-template-columns:200px 1fr;gap:20px;background:#fff;border-radius:18px;padding:16px;align-items:start}}.gi img{{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:12px;background:#e6eef7;display:block}}.gf h2{{margin:0 0 4px;font-size:22px}}.gf p{{margin:0 0 8px}}.gn{{color:#4d6595;font-size:15px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}}.gd{{color:#4d6595;font-size:14px}}.gp b{{color:#c4161c;font-size:22px}}.gp span,.gp s{{color:#4d6595;font-size:14px}}.ga{{padding-top:22px;padding-bottom:30px}}.ga h1{{font-size:clamp(26px,6vw,40px);line-height:1.3;margin:0 0 8px}}.ga h3{{margin:16px 0 4px}}@media(max-width:640px){{.gf{{grid-template-columns:110px 1fr;gap:12px;padding:12px}}.gf h2{{font-size:18px}}.gf .btn{{font-size:15px;padding:9px 16px}}}}</style>
@@ -98,7 +98,7 @@ def stub(name, x):  # หน้าเด้ง เก็บแท็กพรี
     return f'''<!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{t}</title><meta name="description" content="{d}"><link rel="canonical" href="{url}">
-{m('og:type','website')}{m('og:site_name','Jk-shop')}{m('og:title',t)}{m('og:description',d)}{m('og:url',url)}{m('og:image',im)}{m('og:image:width','1200')}{m('og:image:height','630') if im.endswith(('share.jpg','gift.jpg')) else ''}
+{m('og:type','website')}{m('og:site_name','Jk-shop')}{m('og:title',t)}{m('og:description',d)}{m('og:url',url)}{m('og:image',im)}{m('og:image:width','1200')}{m('og:image:height','630') if im.split('?')[0].endswith(('share.jpg','gift.jpg')) else ''}
 <script>location.replace({json.dumps(url)}+location.search+location.hash)</script><noscript><meta http-equiv="refresh" content="0;url={url}"></noscript></head>
 <body><p><a href="{url}">ไปที่ร้าน Jk-shop</a></p></body></html>
 '''
