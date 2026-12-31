@@ -1,0 +1,24 @@
+name: fb-post
+# โพสต์เพจ Jk-shop วันละ 1 โพสต์ · เปิดจริงด้วย repository variable FB_LIVE=on · ปิดโดยลบตัวแปรนี้
+on:
+  schedule: [{cron: '47 11 * * *'}]  # 18:47 เวลาไทย
+  workflow_dispatch:
+    inputs:
+      mode: {description: 'preview = ดูข้อความ, check = ตรวจกุญแจ, post = โพสต์', type: choice, options: [preview, check, post], default: preview}
+permissions: {contents: write}
+concurrency: {group: fb-post, cancel-in-progress: false}
+jobs:
+  post:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main}
+      - env:
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          FB_LIVE: ${{ vars.FB_LIVE }}
+          MODE: ${{ inputs.mode || 'post' }}
+        run: |
+          git config user.name "JK Shop Bot"; git config user.email "jkpandora@users.noreply.github.com"
+          python3 .github/scripts/fb_post.py "$MODE" | tee -a "$GITHUB_STEP_SUMMARY"; exit ${PIPESTATUS[0]}

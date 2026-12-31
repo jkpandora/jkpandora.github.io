@@ -107,6 +107,8 @@ pages = {}
 for f in sorted(os.listdir('shop')):
     if not f.endswith('.html') or f == 'new-year-gift.html': continue
     old = open(f'shop/{f}', encoding='utf-8').read(); new = clean(old)
+    og = f'shop/og/{f[:-5]}.jpg'; og = og if os.path.exists(og) else {'best.html': 'shop/slide-best.jpg', 'deals.html': 'shop/slide-deals.jpg'}.get(f)
+    if og: new = re.sub(r'(<meta property="og:image" content=")https://cf\.shopee[^"]*', lambda m: m.group(1) + B + og, new)  # รูปพรีวิวใช้แบนเนอร์ของร้าน ไม่ใช้ภาพผู้ขาย
     if new != old: open(f'shop/{f}', 'w', encoding='utf-8').write(new)
     pages[f] = new
 pages['new-year-gift.html'] = gift(pages['index.html']); open('shop/new-year-gift.html', 'w', encoding='utf-8').write(pages['new-year-gift.html'])

@@ -1,0 +1,32 @@
+name: shop-video
+# สร้างวิดีโอ 3 ไอเทมขายดีจากกราฟิกของร้านเอง เก็บที่ branch videos · โพสต์เพจเมื่อ FB_LIVE=on และ FB_VIDEO=on เท่านั้น
+on:
+  schedule: [{cron: '17 5 * * *'}]  # 12:17 เวลาไทย
+  workflow_dispatch:
+permissions: {contents: write}
+concurrency: {group: fb-post, cancel-in-progress: false}
+jobs:
+  video:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main}
+      - run: |
+          pip install -q playwright==1.56.0 && playwright install --with-deps chromium >/dev/null
+          command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+          python3 .github/scripts/shop_art.py video /tmp/vid
+      - name: เก็บวิดีโอล่าสุดที่ branch videos
+        run: |
+          cd /tmp/vid; git init -q -b videos; git config user.name "JK Shop Bot"; git config user.email "jkpandora@users.noreply.github.com"
+          git add video.mp4 post.json README.md; git commit -qm "video: $(date -u +%F)"
+          git -c http.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$T" | base64 -w0)" push -qf "https://github.com/$GITHUB_REPOSITORY" videos
+        env: {T: '${{ github.token }}'}
+      - env:
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          FB_LIVE: ${{ vars.FB_LIVE }}
+          FB_VIDEO: ${{ vars.FB_VIDEO }}
+        run: |
+          git config user.name "JK Shop Bot"; git config user.email "jkpandora@users.noreply.github.com"
+          python3 .github/scripts/fb_post.py reel /tmp/vid | tee -a "$GITHUB_STEP_SUMMARY"; exit ${PIPESTATUS[0]}
