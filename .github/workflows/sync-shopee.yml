@@ -19,7 +19,7 @@ jobs:
           git config user.name "JK Shop Bot"; git config user.email "jkpandora@users.noreply.github.com"
           for i in 1 2 3 4 5; do
             git fetch -q origin main; git reset -q --hard origin/main
-            python3 .github/scripts/sync_shopee.py; git add shopee sitemap-shopee.xml
+            python3 .github/scripts/sync_shopee.py; git add shop shopee sitemap-shopee.xml
             git diff --cached --quiet && echo same && exit 0
             git commit -qm "shop: sync shopee pages"
             if git push -q origin HEAD:main; then gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" >/dev/null || echo "::warning::pages build"; exit 0; fi

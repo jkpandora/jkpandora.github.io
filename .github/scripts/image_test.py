@@ -7,7 +7,7 @@ v=json.load(open('out/vec.json'));pick=random.sample(list(zip(v['ids'],v['img'])
 with sync_playwright() as p:
     b=getattr(p,sys.argv[1]).launch();g=b.new_page(viewport={'width':390,'height':844});log=[];g.on('pageerror',lambda e:log.append(str(e)));g.on('console',lambda m:log.append(m.text[:300]) if m.type in('error','warning') else None)
     g.route('**/vectors/vec.*',lambda r:r.fulfill(path='out/'+r.request.url.split('/')[-1],headers={'access-control-allow-origin':'*'}))
-    g.goto('http://localhost:8099/shopee/');g.wait_for_selector('.cam')
+    g.goto('http://localhost:8099/shop/');g.wait_for_selector('.cam')
     for i,(id,im) in enumerate(pick):
         if im.endswith('.jpg') or '?' in im: continue
         a=Image.open(io.BytesIO(urllib.request.urlopen('https://cf.shopee.co.th/file/'+im,timeout=30).read())).convert('RGB');w,h=a.size

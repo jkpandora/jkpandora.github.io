@@ -32,7 +32,7 @@ jobs:
           for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && ok=1 && break; sleep 4; done; [ "$ok" = 1 ]
           gh api -X POST "repos/$GH_REPO/pages/builds" >/dev/null || echo "::warning::สั่งอัปเดตเว็บไม่ได้ จะขึ้นในรอบถัดไป"
       - name: done
-        run: gh issue close "$NUM" -c "✅ เพิ่มสินค้าแล้ว ขึ้นเว็บใน 1-3 นาที https://jkpandora.github.io/shopee/"
+        run: gh issue close "$NUM" -c "✅ เพิ่มสินค้าแล้ว ขึ้นเว็บใน 1-3 นาที https://jkpandora.github.io/shop/"
       - name: failed
         if: failure()
         run: gh issue comment "$NUM" -b "❌ ยังเพิ่มไม่ได้ ${MSG:-ดูรายละเอียดในหน้า Actions} — แก้ข้อความด้านบนแล้วบันทึก ระบบจะลองใหม่เอง"
