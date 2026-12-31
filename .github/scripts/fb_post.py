@@ -15,8 +15,8 @@ def post_for(day):
     if day <= GIFT_END and i % 2 == 0:
         return 'new-year-gift.html', '🎁 ยังหาของขวัญปีใหม่ไม่ได้ใช่ไหม\nคัดของขายดี 10 แบบ รีวิว 4.5 ดาวขึ้นไป พร้อมบอกว่าเหมาะกับใคร\n\n👉 ' + B + 'new-year-gift.html' + end + '#ของขวัญปีใหม่2027 #ไอเดียของขวัญ #Jkshop'
     if i % 7 == 6:
-        it = load('deals')['items']; off = max(p['off'] for p in it)
-        return 'deals.html', f'🔥 รวมของลดราคาวันนี้ {len(it)} ชิ้น ลดสูงสุด {off}%\nเรียงมาให้แล้ว ไม่ต้องไล่หาเอง\n\n👉 {B}deals.html' + end + '#ของลดราคา #โปรวันนี้ #ของดีบอกต่อ #Jkshop'
+        it = load('deals')['items']; off = min(p['off'] for p in it) // 5 * 5
+        return 'deals.html', f'🔥 รวมของลดราคาวันนี้ {len(it)} ชิ้น ลด {off}% ขึ้นไป\nเรียงมาให้แล้ว ไม่ต้องไล่หาเอง\n\n👉 {B}deals.html' + end + '#ของลดราคา #โปรวันนี้ #ของดีบอกต่อ #Jkshop'
     if i % 7 == 3:
         n = len(load('best')['items'])
         return 'best.html', f'🏆 {n} อันดับของขายดีจากทุกหมวด\nคะแนนรีวิว 4.5 ขึ้นไป อัปเดตทุกวัน\n\n👉 {B}best.html' + end + '#สินค้าขายดี #ของน่าใช้ #ของดีบอกต่อ #Jkshop'
