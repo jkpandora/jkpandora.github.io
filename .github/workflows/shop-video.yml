@@ -3,6 +3,12 @@ name: shop-video
 on:
   schedule: [{cron: '17 5 * * *'}]  # 12:17 เวลาไทย
   workflow_dispatch:
+    inputs:
+      tiktok:
+        description: 'TikTok: off / check / post (โพสต์จริง)'
+        type: choice
+        options: ['off', check, post]
+        default: 'off'
 permissions: {contents: write}
 concurrency: {group: fb-post, cancel-in-progress: false}
 jobs:
@@ -30,3 +36,12 @@ jobs:
         run: |
           git config user.name "JK Shop Bot"; git config user.email "jkpandora@users.noreply.github.com"
           python3 .github/scripts/fb_post.py reel /tmp/vid | tee -a "$GITHUB_STEP_SUMMARY"; exit ${PIPESTATUS[0]}
+      - name: TikTok ผ่าน Buffer
+        if: always() && (inputs.tiktok == 'check' || inputs.tiktok == 'post' || vars.TIKTOK_LIVE == 'on')
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          MODE: ${{ inputs.tiktok == 'check' && 'check' || 'post' }}
+        run: |
+          git config user.name "JK Shop Bot"; git config user.email "jkpandora@users.noreply.github.com"
+          url="https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$(git -C /tmp/vid rev-parse HEAD)/video.mp4"
+          python3 .github/scripts/tiktok_post.py "$MODE" "$url" /tmp/vid/post.json | tee -a "$GITHUB_STEP_SUMMARY"; exit ${PIPESTATUS[0]}
