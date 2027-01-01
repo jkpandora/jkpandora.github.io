@@ -1,0 +1,83 @@
+{
+ "browser": "webkit",
+ "n": 12,
+ "top1": 12,
+ "top5": 12,
+ "res": [
+  {
+   "rank": 1,
+   "top": "0.953",
+   "sec": 3.0,
+   "kind": "crop"
+  },
+  {
+   "rank": 1,
+   "top": "0.899",
+   "sec": 0.8,
+   "kind": "phone"
+  },
+  {
+   "rank": 1,
+   "top": "0.923",
+   "sec": 0.3,
+   "kind": "crop"
+  },
+  {
+   "rank": 1,
+   "top": "0.949",
+   "sec": 0.6,
+   "kind": "phone"
+  },
+  {
+   "rank": 1,
+   "top": "0.912",
+   "sec": 0.3,
+   "kind": "crop"
+  },
+  {
+   "rank": 1,
+   "top": "0.932",
+   "sec": 0.6,
+   "kind": "phone"
+  },
+  {
+   "rank": 1,
+   "top": "0.965",
+   "sec": 0.3,
+   "kind": "crop"
+  },
+  {
+   "rank": 1,
+   "top": "0.956",
+   "sec": 0.6,
+   "kind": "phone"
+  },
+  {
+   "rank": 1,
+   "top": "0.941",
+   "sec": 0.3,
+   "kind": "crop"
+  },
+  {
+   "rank": 1,
+   "top": "0.954",
+   "sec": 0.6,
+   "kind": "phone"
+  },
+  {
+   "rank": 1,
+   "top": "0.913",
+   "sec": 0.3,
+   "kind": "crop"
+  },
+  {
+   "rank": 1,
+   "top": "0.885",
+   "sec": 0.8,
+   "kind": "phone"
+  }
+ ],
+ "log": [
+  "undefined is not an object (evaluating 's[n].offsetLeft')"
+ ]
+}
