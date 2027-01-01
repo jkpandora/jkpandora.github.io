@@ -41,6 +41,15 @@ def upload(url, org):
         a = found[0] if found else a
     sys.exit('อัปโหลดคลิปเข้า Buffer ไม่สำเร็จ: %s' % a.get('status'))
 
+def publish(org, ch, asset, text):
+    m = '''mutation($i:CreatePostInput!){createPost(input:$i){
+      ... on PostActionSuccess{post{id}} ... on MutationError{message}}}'''
+    r = gql(m, i={'text': text, 'channelId': ch, 'schedulingType': 'automatic', 'mode': 'shareNow',
+                  'assets': [{'video': {'id': asset}}]})['createPost']
+    if 'post' not in r:
+        sys.exit('Buffer ไม่รับโพสต์: ' + r.get('message', '?'))
+    return r['post']['id']
+
 def save(log, msg):
     json.dump(log, open(LOG, 'w'), ensure_ascii=False, indent=1)
     subprocess.run(['git', 'add', LOG], check=True)
@@ -68,14 +77,10 @@ def main():
     asset = upload(url, org)
     log.append({'date': info['date'], 'cat': info['cat'], 'status': 'sending'})
     save(log, 'tiktok: จอง ' + info['date'])
-    m = '''mutation($i:CreatePostInput!){createPost(input:$i){
-      ... on PostActionSuccess{post{id}} ... on MutationError{message}}}'''
-    r = gql(m, i={'text': text, 'channelId': ch, 'schedulingType': 'automatic', 'mode': 'shareNow',
-                  'assets': [{'video': {'id': asset}}]})['createPost']
-    if 'post' not in r:
-        sys.exit('Buffer ไม่รับโพสต์: ' + r.get('message', '?'))
-    log[-1].update(status='sent', id=r['post']['id'])
+    pid = publish(org, ch, asset, text)
+    log[-1].update(status='sent', id=pid)
     save(log, 'tiktok: ส่งแล้ว ' + info['date'])
     print('TikTok: ส่งเข้า Buffer แล้ว')
 
-main()
+if __name__ == '__main__':
+    main()
