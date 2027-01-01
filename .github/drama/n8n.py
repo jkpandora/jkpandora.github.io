@@ -13,6 +13,7 @@ for w in W:
             i = str(p.get('chatId', ''))
             if i.lstrip('-').isdigit(): tg, chat = c['telegramApi'], i
 print('GitHub credential:', gh[1].get('name') if gh else 'ไม่พบ ต้องเลือกเองใน n8n'); print('Telegram credential:', tg.get('name') if tg else 'ไม่พบ ต้องเลือกเองใน n8n')
+fb = sorted({(k, str(c.get('name'))) for w in W for n in w.get('nodes', []) if 'facebook.com' in json.dumps(n.get('parameters') or {}) for k, c in (n.get('credentials') or {}).items()}); print('Facebook credential:', fb or 'ไม่พบ')
 A = {'authentication': 'genericCredentialType', 'genericAuthType': gh[0]} if gh and gh[0] != 'githubApi' else {'authentication': 'predefinedCredentialType', 'nodeCredentialType': 'githubApi'}
 C = {'credentials': {gh[0]: gh[1]}} if gh else {}; R = 'https://api.github.com/repos/jkpandora/jkpandora.github.io/'; x = [0]
 def N(name, typ, v, par, **k): x[0] += 1; return {'id': f'drama{x[0]}', 'name': name, 'type': 'n8n-nodes-base.' + typ, 'typeVersion': v, 'position': [x[0] * 220, 300], 'parameters': par, **k}
