@@ -4,32 +4,32 @@ on:
   workflow_dispatch:
     inputs:
       slot: {description: 'รอบที่', type: choice, options: ['1', '2', '3'], default: '1'}
-      mode: {description: 'check = ตรวจกุญแจ, mock = เสียงจำลอง, preview = ทำคลิปไม่โพสต์, post = โพสต์', type: choice, options: [check, mock, preview, post], default: preview}
+      mode: {description: 'check = ตรวจกุญแจ, mock = ภาพทดสอบฟรี, preview = คลิปจริงไม่โพสต์ (เสียค่าวิดีโอ), post = โพสต์', type: choice, options: [check, mock, preview, post], default: preview}
 permissions: {contents: write}
 concurrency: {group: fb-post, cancel-in-progress: false}
 jobs:
   drama:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 40
     env: {SLOT: '${{ inputs.slot }}', MODE: '${{ inputs.mode }}'}
     steps:
       - uses: actions/checkout@v4
         with: {ref: main}
       - if: inputs.mode == 'check'
-        env: {ELEVENLABS_API_KEY: '${{ secrets.ELEVENLABS_API_KEY }}', FB_PAGE_TOKEN: '${{ secrets.FB_PAGE_TOKEN }}', BUFFER_API_KEY: '${{ secrets.BUFFER_API_KEY }}'}
+        env: {ELEVENLABS_API_KEY: '${{ secrets.ELEVENLABS_API_KEY }}', GEMINI_API_KEY: '${{ secrets.GEMINI_API_KEY }}', BUFFER_API_KEY: '${{ secrets.BUFFER_API_KEY }}'}
         run: |
-          r=0; python3 .github/scripts/fb_post.py check || r=1; python3 .github/scripts/tiktok_post.py check || r=1; python3 .github/drama/drama.py check || r=1; exit $r
+          r=0; python3 .github/scripts/tiktok_post.py check || r=1; python3 .github/drama/drama.py check || r=1; exit $r
       - id: due
         if: inputs.mode != 'check'
         run: |
           d=yes; [ "$MODE" = post ] && d=$(python3 .github/drama/drama.py due "$SLOT"); echo "go=$d" | tee -a "$GITHUB_OUTPUT"
       - if: steps.due.outputs.go == 'yes'
-        env: {ELEVENLABS_API_KEY: '${{ secrets.ELEVENLABS_API_KEY }}'}
+        env: {ELEVENLABS_API_KEY: '${{ secrets.ELEVENLABS_API_KEY }}', GEMINI_API_KEY: '${{ secrets.GEMINI_API_KEY }}'}
         run: |
           pip install -q playwright==1.56.0 numpy && playwright install --with-deps chromium >/dev/null
           command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
-          a=; [ "$MODE" = mock ] && a=mock
+          a=; [ "$MODE" = post ] || a=$MODE
           python3 .github/drama/drama.py make "$SLOT" /tmp/clip $a | tee -a "$GITHUB_STEP_SUMMARY"; exit ${PIPESTATUS[0]}
       - name: เก็บคลิปล่าสุดที่ branch drama-clip
         id: clip
@@ -41,7 +41,7 @@ jobs:
           echo "url=https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$(git rev-parse HEAD)/video.mp4" | tee -a "$GITHUB_OUTPUT"
         env: {T: '${{ github.token }}'}
       - if: inputs.mode == 'post' && steps.due.outputs.go == 'yes'
-        env: {FB_PAGE_TOKEN: '${{ secrets.FB_PAGE_TOKEN }}', BUFFER_API_KEY: '${{ secrets.BUFFER_API_KEY }}', URL: '${{ steps.clip.outputs.url }}'}
+        env: {BUFFER_API_KEY: '${{ secrets.BUFFER_API_KEY }}', URL: '${{ steps.clip.outputs.url }}'}
         run: |
           git config user.name "JK Shop Bot"; git config user.email "jkpandora@users.noreply.github.com"
           python3 .github/drama/drama.py post /tmp/clip "$URL" | tee -a "$GITHUB_STEP_SUMMARY"; exit ${PIPESTATUS[0]}

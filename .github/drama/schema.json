@@ -1,12 +1,154 @@
-{"type":"object","additionalProperties":false,"required":["stories"],"properties":{"stories":{"type":"array","items":{"type":"object","additionalProperties":false,
-"required":["title","place","a","b","lines","cat","product","prop","giver","hook","tags"],"properties":{
-"title":{"type":"string"},"hook":{"type":"string"},"product":{"type":"string"},
-"place":{"type":"string","enum":["home","kitchen","office","street","school","hospital","shop","park"]},
-"a":{"type":"string","enum":["mom","dad","grandma","grandpa","daughter","son","girl","boy","boss","worker_f","worker_m","friend_f","friend_m","rider","seller"]},
-"b":{"type":"string","enum":["mom","dad","grandma","grandpa","daughter","son","girl","boy","boss","worker_f","worker_m","friend_f","friend_m","rider","seller"]},
-"giver":{"type":"integer","enum":[0,1]},
-"prop":{"type":"string","enum":["bag","shoes","phone","watch","book","food","fan","medkit","shirt","toy","lunchbox","gift"]},
-"cat":{"type":"string","enum":["beauty","women-clothes","men-clothes","mobile","home","appliances","mom-baby","food","pets","women-shoes","men-shoes","women-bags","men-bags","accessories","watches","audio","computers","sports","travel","stationery","books","hobbies","kids-fashion"]},
-"tags":{"type":"array","items":{"type":"string"}},
-"lines":{"type":"array","items":{"type":"object","additionalProperties":false,"required":["who","text","mood","react"],"properties":{"who":{"type":"integer","enum":[0,1]},"text":{"type":"string"},
-"mood":{"type":"string","enum":["neutral","happy","sad","cry","angry","surprised"]},"react":{"type":"string","enum":["neutral","happy","sad","cry","angry","surprised"]}}}}}}}}}
+{
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "stories"
+ ],
+ "properties": {
+  "stories": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "title",
+     "hook",
+     "product",
+     "cat",
+     "tags",
+     "place",
+     "a",
+     "b",
+     "shots"
+    ],
+    "properties": {
+     "title": {
+      "type": "string"
+     },
+     "hook": {
+      "type": "string"
+     },
+     "product": {
+      "type": "string"
+     },
+     "cat": {
+      "type": "string",
+      "enum": [
+       "beauty",
+       "women-clothes",
+       "men-clothes",
+       "mobile",
+       "home",
+       "appliances",
+       "mom-baby",
+       "food",
+       "pets",
+       "women-shoes",
+       "men-shoes",
+       "women-bags",
+       "men-bags",
+       "accessories",
+       "watches",
+       "audio",
+       "computers",
+       "sports",
+       "travel",
+       "stationery",
+       "books",
+       "hobbies",
+       "kids-fashion"
+      ]
+     },
+     "tags": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "place": {
+      "type": "string"
+     },
+     "a": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "gender",
+       "age",
+       "look"
+      ],
+      "properties": {
+       "gender": {
+        "type": "string",
+        "enum": [
+         "female",
+         "male"
+        ]
+       },
+       "age": {
+        "type": "integer"
+       },
+       "look": {
+        "type": "string"
+       }
+      }
+     },
+     "b": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "gender",
+       "age",
+       "look"
+      ],
+      "properties": {
+       "gender": {
+        "type": "string",
+        "enum": [
+         "female",
+         "male"
+        ]
+       },
+       "age": {
+        "type": "integer"
+       },
+       "look": {
+        "type": "string"
+       }
+      }
+     },
+     "shots": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "action",
+        "who",
+        "text",
+        "tone"
+       ],
+       "properties": {
+        "action": {
+         "type": "string"
+        },
+        "who": {
+         "type": "integer",
+         "enum": [
+          0,
+          1
+         ]
+        },
+        "text": {
+         "type": "string"
+        },
+        "tone": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}
