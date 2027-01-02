@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       slot: {description: 'รอบที่', type: choice, options: ['1', '2', '3'], default: '1'}
-      mode: {description: 'check = ตรวจกุญแจ, mock = ภาพทดสอบฟรี, preview = คลิปจริงไม่โพสต์ (เสียค่าวิดีโอ), post = โพสต์', type: choice, options: [check, mock, preview, post], default: preview}
+      mode: {description: 'check = ตรวจกุญแจ, mock = ภาพทดสอบฟรี, preview = คลิปจริงไม่โพสต์ (เสียค่าวิดีโอ), post = โพสต์, clip = โพสต์คลิปที่ Jk ทำเองจาก branch drama-clip', type: choice, options: [check, mock, preview, post, clip], default: preview}
 permissions: {contents: write}
 concurrency: {group: fb-post, cancel-in-progress: false}
 jobs:
@@ -23,7 +23,7 @@ jobs:
           command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null)
           r=0; python3 .github/scripts/tiktok_post.py check || r=1; python3 .github/drama/drama.py check || r=1; exit $r
       - id: due
-        if: env.MODE != 'check'
+        if: env.MODE != 'check' && env.MODE != 'clip'
         run: |
           if [ -z "$SLOT" ]; then read -r day SLOT < data/drama/go; [[ "$SLOT" =~ ^[123]$ && "$day" = "$(TZ=Asia/Bangkok date +%F)" ]] || { echo "คำสั่งเก่าหรือผิดรูปแบบ ข้าม"; echo go=no >> "$GITHUB_OUTPUT"; exit 0; }; fi; echo "slot=$SLOT" >> "$GITHUB_OUTPUT"
           d=yes; [ "$MODE" = post ] && d=$(python3 .github/drama/drama.py due "$SLOT"); echo "go=$d" | tee -a "$GITHUB_OUTPUT"
@@ -48,3 +48,11 @@ jobs:
         run: |
           git config user.name "JK Shop Bot"; git config user.email "jkpandora@users.noreply.github.com"
           python3 .github/drama/drama.py post /tmp/clip "$URL" | tee -a "$GITHUB_STEP_SUMMARY"; exit ${PIPESTATUS[0]}
+      - name: โพสต์คลิปที่ Jk ทำเอง (แบบ A) จาก branch drama-clip
+        if: env.MODE == 'clip'
+        env: {BUFFER_API_KEY: '${{ secrets.BUFFER_API_KEY }}'}
+        run: |
+          git clone -q --depth 1 --branch drama-clip "https://github.com/$GITHUB_REPOSITORY" /tmp/clip
+          url="https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$(git -C /tmp/clip rev-parse HEAD)/video.mp4"
+          git config user.name "JK Shop Bot"; git config user.email "jkpandora@users.noreply.github.com"
+          python3 .github/drama/drama.py post /tmp/clip "$url" | tee -a "$GITHUB_STEP_SUMMARY"; exit ${PIPESTATUS[0]}

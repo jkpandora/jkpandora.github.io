@@ -228,7 +228,7 @@ def post(folder, url):
     assert not BAD.search(re.sub(r'https?://\S+', '', json.dumps(x['caption'], ensure_ascii=False))), 'แคปชันมีคำต้องห้าม'
     log = read(LOG); bad = 0
     if any(r['date'] == x['date'] and r['slot'] == x['slot'] for r in log): print('รอบนี้ทำไปแล้ว ข้าม'); return
-    on = [n for n in ('facebook', 'tiktok') if live.get(n) is True]
+    on = [n for n in ('facebook', 'tiktok') if live.get(n) is True or x.get('manual') is True]  # manual = Jk อนุมัติคลิปนี้ทีละคลิป (แบบ A)
     if not on: print('ยังไม่เปิดโพสต์จริง (data/drama/live.json)'); return
     row = {k: x[k] for k in ('date', 'slot', 'title', 'cat', 'source')} | {n: 'กำลังโพสต์' for n in on if n != 'facebook'}; log = (log + [row])[-600:]
     save(log, f"drama: จอง {x['date']} รอบ {x['slot']}")  # จองก่อนยิง พังกลางทางจะไม่โพสต์ซ้ำ
