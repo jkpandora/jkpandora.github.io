@@ -50,12 +50,7 @@ def eleven(path, body=None, ctype='application/json'):
         except ValueError: d = ''
         sys.exit(f'ElevenLabs ตอบ {x.code} {d or ""} ที่ {path.split("?")[0].split("/")[1]}')
 
-def model():
-    ok = {m['model_id'] for m in eleven('v1/models') if m.get('can_do_text_to_speech') and any(l['language_id'] in ('th', 'tha') for l in m.get('languages') or [])}
-    for m in ('eleven_v4', 'eleven_v3'):
-        if m in ok: return m
-    if ok: return sorted(ok)[0]
-    sys.exit('ไม่พบโมเดล ElevenLabs ที่รองรับภาษาไทย')
+VOICE = 'eleven_v4'  # ระบุตรงๆ กุญแจจึงไม่ต้องมีสิทธิ์ Models
 
 def voices(a, b):
     """เลือกเสียงจากบัญชีของ Jk ตามเพศและวัย สองคนไม่ใช้เสียงเดียวกัน · กำหนดเองได้ใน data/drama/voices.json {"female_old": "voice_id"}"""
@@ -76,7 +71,7 @@ def pcm(data, tempo=1.0):
     return np.frombuffer(r.stdout, '<i2').astype('float32') / 32768
 
 def speak(s):
-    v = voices(s['a'], s['b']); m = model(); print('เสียง:', m, '·', ' / '.join(x['name'] for x in v))
+    v = voices(s['a'], s['b']); m = VOICE; print('เสียง:', m, '·', ' / '.join(x['name'] for x in v))
     return [base64.b64decode(eleven(f"v1/text-to-speech/{v[l['who']]['voice_id']}/with-timestamps?output_format=mp3_44100_128", {'text': l['text'], 'model_id': m})['audio_base64']) for l in s['shots']]
 
 def prompt(s):
@@ -248,7 +243,11 @@ if __name__ == '__main__':
     c, a = sys.argv[1], sys.argv[2:]
     if c == 'check':
         bad = 0
-        for f in (lambda: 'Google วิดีโอ: กุญแจใช้ได้ พบ ' + google('models/' + VIDEO)['name'], lambda: f"ElevenLabs: {model()} · เสียง {len(eleven('v1/voices')['voices'])}"):
+        def talk():  # ลองพูดแล้วถอดกลับ ใช้เครดิตไม่กี่ตัวอักษร
+            V = voices(*[{'gender': g, 'age': 30} for g in ('female', 'male')]); t = 'เอาไปกินข้าวนะลูก'
+            open('/tmp/talk.mp3', 'wb').write(base64.b64decode(eleven(f"v1/text-to-speech/{V[0]['voice_id']}/with-timestamps?output_format=mp3_44100_128", {'text': t, 'model_id': VOICE})['audio_base64']))
+            return f"ElevenLabs: {VOICE} · {' / '.join(v['name'] for v in V)} · พูด \"{t}\" ได้ยินเป็น \"{''.join(h[0] for h in hear('/tmp/talk.mp3'))}\""
+        for f in (lambda: 'Google วิดีโอ: กุญแจใช้ได้ พบ ' + google('models/' + VIDEO)['name'], talk):
             try: print(f())
             except SystemExit as z: print(z); bad = 1
         sys.exit(bad)

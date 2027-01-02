@@ -19,6 +19,7 @@ jobs:
       - if: inputs.mode == 'check'
         env: {ELEVENLABS_API_KEY: '${{ secrets.ELEVENLABS_API_KEY }}', GEMINI_API_KEY: '${{ secrets.GEMINI_API_KEY }}', BUFFER_API_KEY: '${{ secrets.BUFFER_API_KEY }}'}
         run: |
+          command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null)
           r=0; python3 .github/scripts/tiktok_post.py check || r=1; python3 .github/drama/drama.py check || r=1; exit $r
       - id: due
         if: inputs.mode != 'check'
