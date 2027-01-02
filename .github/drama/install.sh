@@ -20,7 +20,7 @@ for c in "${L[@]}"; do [ -f "$c" ] || continue; d=${c%/.git/config}
 done
 [ -n "$ok" ] || { rm -rf "$S"; echo '2/4 FAIL: no push access found. Send this screen to Claude.'; exit 1; }
 echo "2/4 OK: can push to GitHub (as $OWNER)"
-cp "$S"/.github/drama/{write.sh,drama.py,prompt.txt,schema.json,n8n.py} "$B/"; printf 'CODEX=%q\nPATH=%q\nOWNER=%q\nOHOME=%q\n' "$cx" "$(dirname "$cx"):/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin" "$OWNER" "$OHOME" > "$B/env"
+cp "$S"/.github/drama/{write.sh,go.sh,drama.py,prompt.txt,schema.json,n8n.py} "$B/"; printf 'CODEX=%q\nPATH=%q\nOWNER=%q\nOHOME=%q\n' "$cx" "$(dirname "$cx"):/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin" "$OWNER" "$OHOME" > "$B/env"
 cat > /etc/systemd/system/jk-drama.service <<U
 [Unit]
 Description=JK Drama: Astra writes 3 stories
@@ -36,7 +36,22 @@ Persistent=true
 [Install]
 WantedBy=timers.target
 U
-systemctl daemon-reload; systemctl enable -q --now jk-drama.timer; echo "3/4 OK: Astra writes every day at 04:20"
+cat > /etc/systemd/system/jk-drama-go.service <<U
+[Unit]
+Description=JK Drama: order the next clip
+[Service]
+Type=oneshot
+ExecStart=/bin/bash $B/go.sh
+U
+cat > /etc/systemd/system/jk-drama-go.timer <<U
+[Timer]
+OnCalendar=*-*-* 06:40:00 Asia/Bangkok
+OnCalendar=*-*-* 11:40:00 Asia/Bangkok
+OnCalendar=*-*-* 17:40:00 Asia/Bangkok
+[Install]
+WantedBy=timers.target
+U
+systemctl daemon-reload; systemctl enable -q --now jk-drama.timer jk-drama-go.timer; echo "3/4 OK: Astra writes at 04:20, clips ordered at 06:40 11:40 17:40"
 t=$(mktemp -d); trap 'rm -rf "$t"; docker exec -u node n8n rm -f /tmp/drama-in.json /tmp/drama-out.json 2>/dev/null || true' EXIT
 if docker exec -u node n8n n8n export:workflow --all --output=/tmp/drama-out.json >/dev/null 2>&1 && docker cp -q n8n:/tmp/drama-out.json "$t/all.json"; then
   if python3 "$B/n8n.py" "$t/all.json" "$t/new.json"; then

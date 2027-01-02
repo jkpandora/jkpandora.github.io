@@ -31,9 +31,9 @@ def problems(s):
     if KID.search(json.dumps([s['a'], s['b'], s['place'], [l.get('action') for l in L]], ensure_ascii=False)): e.append('มีเด็กในภาพ')
     return e
 
-def pick(slot):
+def pick(slot, queue=True):
     done = {x['title'] for x in read(LOG)}; q = f'{DATA}queue/{today()}.json'
-    if os.path.exists(q):
+    if queue and os.path.exists(q):
         st = read(q)['stories']
         if len(st) >= slot and not problems(st[slot - 1]) and st[slot - 1]['title'] not in done: return st[slot - 1], 'Astra'
     for s in read(DATA + 'backup.json')['stories']:
@@ -183,7 +183,7 @@ def caption(s):
     return {'facebook': f"{s['hook']}\n\n🛍 ดู{s['product']}ที่ร้าน Jk-shop\n👉 {url}{end}", 'tiktok': f"{s['hook']}\n\n🛍 ดู{s['product']}ได้ที่ลิงก์หน้าโปรไฟล์ Jk-shop{end}"}
 
 def make(slot, out, how=''):
-    os.makedirs(out, exist_ok=True); s, src = pick(slot); print(f'เรื่อง: {s["title"]} ({src})'); fake = how == 'mock'
+    os.makedirs(out, exist_ok=True); s, src = pick(slot, how == ''); print(f'เรื่อง: {s["title"]} ({src})'); fake = how == 'mock'
     assert os.path.exists(f"shop/{s['cat']}.html"), 'ไม่มีหน้าหมวด ' + s['cat']
     raw = out + '/raw.mp4'; cap = caption(s); labels(s, out); note = ''
     if fake:
